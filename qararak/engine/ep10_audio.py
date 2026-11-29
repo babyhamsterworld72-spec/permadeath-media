@@ -5,8 +5,8 @@ Ls=lambda i:Lz[i]['start'];Le=lambda i:Lz[i]['end'];wd=lambda i,k:Lz[i]['words']
 b=[0,Ls(1)-.05,Ls(2)-.05,Ls(3)-.05,Ls(4)-.05,Ls(5)-.05,Ls(6)-.05,DUR]
 B=np.zeros(N)
 # rain + rushing water bed until outro
-n=int(b[6]*SR);r=S.bp(rng.standard_normal(n),1500,9000)*.18+S.lp(rng.standard_normal(n),350)*.5
-r*=env(n,.05,.6);put(B,r,0,.32)
+n=int(b[6]*SR);r=S.bp(rng.standard_normal(n),3000,9000)*.25+S.lp(rng.standard_normal(n),200)*.15
+r*=env(n,.05,.6);put(B,r,0,.07)
 sad=[[45,48,52],[41,45,48],[43,47,50],[40,43,47]]
 # hook
 fx(B,'boom',0.02,1.0);fx(B,'whoosh_down',0.0,.4);fx(B,'boom',.45,.6);fx(B,'stamp',wd(0,7),.7);fx(B,'boom',wd(0,7),.6)
