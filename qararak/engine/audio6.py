@@ -22,7 +22,9 @@ def std_bed(N,outro,hits=(),amb='room',chords=None,extra=None,iA=None,iB=None,iC
     if iC<len(Lz):fx(B,'riser',Ls(iC)-.4,.25);fx(B,'stamp',wd(iC,1)+.2,.4)
     if extra:extra(B,Ls,Le,wd,b)
     # pre-duck: -9 dB under speech so hits never mask words
-    import subprocess
+    import subprocess,os
+    if not os.path.exists(f'../ep{N}/voice_take1.mp3'):
+        master(B,f'bed{N}.wav');print('bed ok (no voice)',N,DUR);return b
     v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'../ep{N}/voice_take1.mp3','-af','atempo=1.05,adelay=100','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True).stdout,dtype=np.int16)/32768
     hop=SR//100;e=np.array([np.sqrt(np.mean(v[i:i+hop]**2)) for i in range(0,len(v),hop)]);act=(e>0.02).astype(float)
     k=np.ones(25)/25;act=np.clip(np.convolve(act,k,'same')*3,0,1);g=1-act*(1-10**(-9/20))

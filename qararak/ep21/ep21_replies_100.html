@@ -1,0 +1,60 @@
+<title>ردود أخوي صدم وهرب… وأنا الشاهد الوحيد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@800&display=swap">
+<style>
+/* layout: single mobile column, sticky category chips, tap-to-copy rows */
+:root{--bg:#F3F4F8;--card:#FFFFFF;--fg:#1B1E2B;--muted:#6A6F85;--line:#E1E3EC;--accent:#F2A900;--accentfg:#1B1E2B;--ok:#1F9D55;--okbg:#E5F6EC;
+--display:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1{font-family:var(--display);font-size:1.9rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.prog{font-size:.85rem;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.prog button{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 6px}
+section{margin-top:22px;scroll-margin-top:60px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 span{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li .n{color:var(--muted);font-size:.8rem;min-width:2.2em;font-variant-numeric:tabular-nums}
+li p{margin:0;flex:1;min-width:0;line-height:1.6;user-select:all}
+li button{flex:none;font:600 .85rem var(--body);background:var(--accent);color:var(--accentfg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+li button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+li.done{background:var(--okbg)}
+li.done button{background:var(--ok);color:var(--card)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<div class="wrap">
+<h1>ردود «أخوي صدم وهرب… وأنا الشاهد الوحيد»</h1>
+<p class="sub">100 رد لفيديو «أخوي صدم وهرب… وأنا الشاهد الوحيد»: 40 لاختيار A و40 لاختيار B و20 عامة وعاطفية. اضغط «نسخ» والصقه كرد، والرد اللي نسخته يصير أخضر عشان ما تكرره. في إنستقرام رد كل دقيقة تقريباً عشان ما يوقف ردودك.</p>
+<nav class="bar" id="bar"></nav>
+<p class="prog" id="prog"></p>
+<div id="list"></div>
+</div>
+<div class="toast" id="toast">تم النسخ ✅</div>
+<script>
+const DATA=[{"id": "a", "title": "اختاروا A: يشهد", "items": ["أشهد بالحقيقة، العامل له أهل بعد 💔", "A، الظلم ما ينغطى بالأخوة", "أشهد وأوقف مع أخوي بعدها بكل شي", "A لأن الهروب أكبر غلط من الصدمة", "أشهد، والله يفرجها على زوجته", "A وأقنع أخوي يسلّم نفسه أول", "الحق حق حتى لو على أخوي", "A، العامل رجله مكسورة وما له أحد", "أشهد لأن الكذب على الشرطة جريمة ثانية", "A وأتكفل أنا بزوجته لين يطلع", "أشهد، وأخوي لو سلّم نفسه يخففون عليه", "A، ضميري ما يرتاح غير كذا", "أشهد وأدفع علاج العامل معه", "A لأن الله يشوف", "ما أقدر أكذب وأنا شفت كل شي", "A، المسؤولية تبدأ من البيت", "أشهد بس أطلب من الضابط يراعي ظرفه", "A وأنا قلبي يتقطع على أخوي", "العامل جا يطلب رزقه، مو ذنبه", "A لأن السكوت شراكة بالغلط", "أشهد والدية تحل كثير", "A، أخوي غلط ولازم يتحمل", "أشهد عشان أخوي يتعلم", "A، الكذب بيكبر ويطيح علينا كلنا", "أشهد، والعامل أخو أحد بعد", "A وأروح أنا مع زوجته للمستشفى", "أشهد لأن الحقيقة بتطلع بالكاميرات أصلاً", "A بدون تردد", "أشهد وأقول للضابط: هو ارتبك وهرب", "A لأن الهارب لازم يرجع", "أشهد، الأخوّة ما تعني أغطي الغلط", "A والله يعين", "أشهد وأخلي ربي يدبّرها", "A لأن العامل ما عنده واسطة غير الحق", "أشهد وأحسّ بالأمان بعدها", "A، أنا ما أشهد زور", "أشهد وأقول لأخوي: سامحني", "A لأن الأمانة أثقل من الدم", "أشهد وأوقف جنب زوجته لين يطلع", "A ورأسي مرفوع"]}, {"id": "b", "title": "اختاروا B: يسكت", "items": ["ما شفت شي، أخوي ما أسلمه بيدي", "B، زوجته بتولد وما أخليها بروحها", "أسكت وأخلي أخوي يعالج العامل بنفسه", "B بس أخليه يدفع كل علاج العامل", "ما أشهد على أخوي ولو انقلبت الدنيا", "B، الدم ما يصير ماي", "أسكت وأقنعه يروح يعتذر ويعوّض", "B لأن السجن ما يرجع رجل العامل", "ما شفت شي، والباقي بيني وبينه", "B، أمي ما تتحمل ولدها بالسجن", "أسكت بس أخليه يتعهد ما يعيدها", "B وأدفع للعامل من جيبي", "زوجته الحامل أولى بالرحمة", "B، أخوي مو مجرم، ارتبك بس", "أسكت والكاميرات تقوم بالباقي", "B لأني ما أقدر أشوف أخوي بالكلبشات", "ما شفت شي وأروح أزور العامل", "B، الأخو سند", "أسكت، وأعيش بالذنب لحالي", "B بس أخليه يسلّم نفسه بعد الولادة", "ما أشهد ضد دمي", "B، العائلة قبل كل شي", "أسكت وأتكفل بالعامل وأهله", "B لأن الحمل بالتاسع ما ينتظر", "ما شفت شي… وقلبي شاف كل شي", "B، الله غفور رحيم", "أسكت وأعالج الموضوع بالدية", "B ومن بعدها ما أركب معه", "ما أبيع أخوي", "B لأن العامل بيتعوض، والطفل ما يتعوض أبوه", "أسكت عشان الولادة تمر بسلام", "B، أخوي بيتعلم من الخوف", "ما شفت شي، وأخليه يحس بالغلط", "B بس العامل لازم ياخذ حقه كامل", "أسكت وأطلب من أخوي يصلح غلطه", "B، بنت الحلال ما لها ذنب", "ما أقدر أكون السبب في سجن أخوي", "B وأتحمل أنا لو انكشف", "أسكت والله المستعان", "B، والأيام تكشف"]}, {"id": "e", "title": "ردود عامة وعاطفية وتفاعل", "items": ["أصعب قرار بالقناة 😔", "العامل الله يشفيه", "الدم ضد الحق… موقف صعب", "أرسلتها لأخوي المتهوّر 😂", "لو الكاميرات صوّرت وش الفايدة من السكوت؟", "الزوجة الحامل قلبت الموضوع", "الله لا يحطنا بهالموقف", "تعليقات A و B كلها صادقة", "أبي جزء ثاني: وش صار بالمحكمة", "الهروب دايماً أسوأ من الحادث", "ادعوا لكل عامل توصيل 🛵", "القرار سهل لين يكون أخوك", "قصة قوية", "أخوي لو سواها كنت بعصبه وبشهد 😅", "وش رأي المحامين؟", "الرسم واضح وجميل", "كل يوم أنتظر حلقة جديدة", "سؤال عن الأمانة والأخوة", "المشاعر طلعت فوق", "قرارك 👏"]}];
+let used={};try{used=JSON.parse(localStorage.getItem("used21")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("used21",JSON.stringify(used))}catch(e){}};
+const bar=document.getElementById("bar"),list=document.getElementById("list"),prog=document.getElementById("prog"),toast=document.getElementById("toast");
+let n=0;const total=DATA.reduce((a,c)=>a+c.items.length,0);
+DATA.forEach(c=>{const a=document.createElement("a");a.href="#"+c.id;a.textContent=c.title.split(":")[0].split("(")[0].trim();bar.appendChild(a);
+const s=document.createElement("section");s.id=c.id;s.innerHTML="<h2>"+c.title+" <span>"+c.items.length+" رد</span></h2>";const ol=document.createElement("ol");
+c.items.forEach(t=>{n++;const key=c.id+":"+t;const li=document.createElement("li");if(used[key])li.classList.add("done");
+const num=document.createElement("span");num.className="n";num.textContent=n;const p=document.createElement("p");p.textContent=t;
+const b=document.createElement("button");b.type="button";b.textContent=used[key]?"تم ✓":"نسخ";
+b.addEventListener("click",()=>{const ok=()=>{used[key]=1;save();li.classList.add("done");b.textContent="تم ✓";show("تم النسخ ✅");upd()};
+const sel=()=>{const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){show("النص محدد، انسخه يدوياً")}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()});
+li.append(num,p,b);ol.appendChild(li)});s.appendChild(ol);list.appendChild(s)});
+function upd(){const u=Object.keys(used).length;prog.innerHTML="استخدمت "+u+" من "+total+' <button type="button" id="reset">ابدأ من جديد</button>';document.getElementById("reset").onclick=()=>{used={};save();document.querySelectorAll("li.done").forEach(l=>{l.classList.remove("done");l.querySelector("button").textContent="نسخ"});upd()}}
+let tt;function show(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)}
+upd();
+</script>

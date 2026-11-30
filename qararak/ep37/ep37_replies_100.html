@@ -1,0 +1,60 @@
+<title>ردود التيار سحبني… واللي مسخرني هو الوحيد هناك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@800&display=swap">
+<style>
+/* layout: single mobile column, sticky category chips, tap-to-copy rows */
+:root{--bg:#F3F4F8;--card:#FFFFFF;--fg:#1B1E2B;--muted:#6A6F85;--line:#E1E3EC;--accent:#F2A900;--accentfg:#1B1E2B;--ok:#1F9D55;--okbg:#E5F6EC;
+--display:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1{font-family:var(--display);font-size:1.9rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.prog{font-size:.85rem;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.prog button{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 6px}
+section{margin-top:22px;scroll-margin-top:60px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 span{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li .n{color:var(--muted);font-size:.8rem;min-width:2.2em;font-variant-numeric:tabular-nums}
+li p{margin:0;flex:1;min-width:0;line-height:1.6;user-select:all}
+li button{flex:none;font:600 .85rem var(--body);background:var(--accent);color:var(--accentfg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+li button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+li.done{background:var(--okbg)}
+li.done button{background:var(--ok);color:var(--card)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<div class="wrap">
+<h1>ردود «التيار سحبني… واللي مسخرني هو الوحيد هناك»</h1>
+<p class="sub">100 رد لفيديو «التيار سحبني… واللي مسخرني هو الوحيد هناك»: 40 لاختيار A و40 لاختيار B و20 عامة وعاطفية. اضغط «نسخ» والصقه كرد، والرد اللي نسخته يصير أخضر عشان ما تكرره. في إنستقرام رد كل دقيقة تقريباً عشان ما يوقف ردودك.</p>
+<nav class="bar" id="bar"></nav>
+<p class="prog" id="prog"></p>
+<div id="list"></div>
+</div>
+<div class="toast" id="toast">تم النسخ ✅</div>
+<script>
+const DATA=[{"id": "a", "title": "اختاروا A: يساعدني", "items": ["يساعدني، اثنين أحسن من واحد", "A، ما أقدر أطرده وهو جاي لي", "خلّه يجي، يمكن يوصل قبل لا أغرق", "A، الموقف يغيّر الناس", "يجي، وأمسك فيه ونطلع سوا", "A، الثواني تفرق بالبحر", "خلّه يساعد، ربي معنا", "A، ما وقت كرامة الحين", "أقول له تعال، وأعلمه يسبح بعدين 😅", "A، هو اختار ينزل، احترم قراره", "يكمل، وإذا طلعنا نتصافى", "A، لو رجعته يمكن أطيح أنا", "يساعدني، الشجاعة تمسح المسخرة", "A، صاحب وقت الضيق صاحب", "خلّه يجي ويرمي لي شي أمسك فيه", "A، أحيانا اللي يضحك عليك هو اللي ينقذك", "يساعدني، ونتعلم إحنا الاثنين", "A، ما أبي أموت بسبب عناد", "أقول تعال، والله يكتب لنا السلامة", "A، هو نزل يعني يعرف وش يسوي", "يكمل، وأنا أسبح موازي للشاطئ معه", "A، أبي أحد جنبي", "خلّه يجي، الخوف يكبّر بالوحدة", "A، الرجال تبان بالمواقف", "يساعدني وبعدين اعتذر له عن كل شي", "A، لو ما نزل كان ندمت عمري كله", "يجي، واثنين يطفون أحسن", "A، ما فيه أحد غيره", "يكمل، وأنا أوجهه", "A، اللي قلبه طيب ما يتردد", "خلّه يساعد، والباقي على الله", "A، مسخرته راحت يوم نزل", "يساعدني، وبكرة نضحك عليها", "A، ما أقدر أقول ارجع وأنا خايف", "يجي، وأمسك يده بس ما أسحبه تحت", "A، هالموقف يكسر أي زعل", "يكمل، والنية تنفع", "A، أخلّيه، يمكن هو أشطر مما أظن", "يساعدني، الله يجزاه خير", "A، أبيه جنبي وخلاص"]}, {"id": "b", "title": "اختاروا B: يرجع", "items": ["ارجع! ما أبي اثنين يغرقون", "B، أحميه حتى لو مسخرني", "أقول ارجع وجيب أحد يعرف يسبح", "B، يطلب النجدة أنفع", "ارجع ونادي خفر السواحل", "B، الإنقاذ مو مكان للحماس", "أقول ارجع، وأسبح موازي للشاطئ", "B، الغريق يسحب اللي ينقذه", "ارجع! وارمي لي أي شي يطفو", "B، ما أبي ذنبه علي", "أقول له ارجع، وأنا أدبر نفسي", "B، اللي ما يعرف يسبح يصير غريق ثاني", "ارجع واتصل 911 بسرعة", "B، العقل قبل العاطفة", "أقول ارجع، شكرا إنك فكرت", "B، أطفو على ظهري وأوفر طاقتي", "ارجع، النية وصلت", "B، روحه أغلى من مساعدتي", "أقول ارجع، والتيار يطلعني بعدين", "B، أخليه يجيب حبل", "ارجع! الموقف يحتاج محترف", "B، ما أبي أخسر اثنين", "أقول ارجع، وأرفع يدي للمنقذين", "B، هذي قاعدة الإنقاذ الأولى", "ارجع ونادي الناس", "B، حتى لو هو مسخرني ما أبيه يموت", "أقول ارجع، شجاعته تكفيني", "B، أسبح عرضي وأطلع", "ارجع، وصوّر مكاني للإنقاذ", "B، أحيانا أكبر مساعدة إنك ما تنزل", "أقول ارجع، وأصبر", "B، الذعر يقتل أكثر من الموج", "ارجع، أنا أقوى منك بالسباحة", "B، ما أبي أعيش مع ذنب", "أقول ارجع وابحث عن عوامة", "B، النجدة أسرع من سباح ضعيف", "ارجع، وأنا أطفو لين يجون", "B، هو يحتاجني أحميه مو العكس", "أقول ارجع، والله يحفظنا", "B، خطة صح أنفع من بطولة"]}, {"id": "e", "title": "ردود عامة وعاطفية وتفاعل", "items": ["قصة تخوف 😨", "الله يحفظ كل اللي يروحون البحر", "التيارات الساحبة خطيرة جدا", "أرسلتها لأخوي اللي يحب البحر", "المسخرة شي والحياة شي", "النهاية؟ نبي جزء ثاني", "ما توقعت هو ينزل", "الشجاعة مو بالسباحة، بالقلب", "نصيحة: اسبح موازي للشاطئ", "قلبي وقف 💔", "الأصدقاء الحقيقيين يبانون هنا", "ذكرتني بموقف صار لي بالشاطئ", "أصعب سؤال للحين", "كلنا نحتاج نتعلم السباحة", "الموقف هذا يغير العلاقة للأبد", "ربي يرحم كل غريق", "اللي يضحك عليك ممكن يفداك", "شكرا على النصيحة بالتعليق المثبت", "قرار ما أحد يحسد عليه", "الحرف الصح هو اللي يرجعك سالم"]}];
+let used={};try{used=JSON.parse(localStorage.getItem("used37")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("used37",JSON.stringify(used))}catch(e){}};
+const bar=document.getElementById("bar"),list=document.getElementById("list"),prog=document.getElementById("prog"),toast=document.getElementById("toast");
+let n=0;const total=DATA.reduce((a,c)=>a+c.items.length,0);
+DATA.forEach(c=>{const a=document.createElement("a");a.href="#"+c.id;a.textContent=c.title.split(":")[0].split("(")[0].trim();bar.appendChild(a);
+const s=document.createElement("section");s.id=c.id;s.innerHTML="<h2>"+c.title+" <span>"+c.items.length+" رد</span></h2>";const ol=document.createElement("ol");
+c.items.forEach(t=>{n++;const key=c.id+":"+t;const li=document.createElement("li");if(used[key])li.classList.add("done");
+const num=document.createElement("span");num.className="n";num.textContent=n;const p=document.createElement("p");p.textContent=t;
+const b=document.createElement("button");b.type="button";b.textContent=used[key]?"تم ✓":"نسخ";
+b.addEventListener("click",()=>{const ok=()=>{used[key]=1;save();li.classList.add("done");b.textContent="تم ✓";show("تم النسخ ✅");upd()};
+const sel=()=>{const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){show("النص محدد، انسخه يدوياً")}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()});
+li.append(num,p,b);ol.appendChild(li)});s.appendChild(ol);list.appendChild(s)});
+function upd(){const u=Object.keys(used).length;prog.innerHTML="استخدمت "+u+" من "+total+' <button type="button" id="reset">ابدأ من جديد</button>';document.getElementById("reset").onclick=()=>{used={};save();document.querySelectorAll("li.done").forEach(l=>{l.classList.remove("done");l.querySelector("button").textContent="نسخ"});upd()}}
+let tt;function show(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)}
+upd();
+</script>

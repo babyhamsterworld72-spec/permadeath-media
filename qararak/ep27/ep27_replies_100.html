@@ -1,0 +1,60 @@
+<title>ردود الحارس وعلبة الحليب</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@800&display=swap">
+<style>
+/* layout: single mobile column, sticky category chips, tap-to-copy rows */
+:root{--bg:#F3F4F8;--card:#FFFFFF;--fg:#1B1E2B;--muted:#6A6F85;--line:#E1E3EC;--accent:#F2A900;--accentfg:#1B1E2B;--ok:#1F9D55;--okbg:#E5F6EC;
+--display:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1{font-family:var(--display);font-size:1.9rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.prog{font-size:.85rem;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.prog button{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 6px}
+section{margin-top:22px;scroll-margin-top:60px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 span{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li .n{color:var(--muted);font-size:.8rem;min-width:2.2em;font-variant-numeric:tabular-nums}
+li p{margin:0;flex:1;min-width:0;line-height:1.6;user-select:all}
+li button{flex:none;font:600 .85rem var(--body);background:var(--accent);color:var(--accentfg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+li button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+li.done{background:var(--okbg)}
+li.done button{background:var(--ok);color:var(--card)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<div class="wrap">
+<h1>ردود «الحارس وعلبة الحليب»</h1>
+<p class="sub">100 رد لفيديو «الحارس وعلبة الحليب»: 40 لاختيار A و40 لاختيار B و20 عامة وعاطفية. اضغط «نسخ» والصقه كرد، والرد اللي نسخته يصير أخضر عشان ما تكرره. في إنستقرام رد كل دقيقة تقريباً عشان ما يوقف ردودك.</p>
+<nav class="bar" id="bar"></nav>
+<p class="prog" id="prog"></p>
+<div id="list"></div>
+</div>
+<div class="toast" id="toast">تم النسخ ✅</div>
+<script>
+const DATA=[{"id": "a", "title": "اختاروا A: يمسكه", "items": ["أمسكه بس أدفع عنه قدام المدير", "A، شغلي أمانة", "أمسكه وأكلم أبوه بهدوء", "A لأني لو انفصلت مين يصرف على عيالي؟", "أمسكه وأشرح للمدير الظرف", "A بس ما أخليه يحس بالإهانة", "أمسكه وأوصله لأبوه بنفسي", "A، الكاميرا تشوف كل شي", "أمسكه، السرقة غلط حتى لو صغيرة", "A وأدفع عنه بعدين", "أمسكه عشان يتعلم من صغره", "A لأن المدير يبي ذريعة يفصلني", "أمسكه وأتصل على زميلي يجي", "A، ما أقدر أخسر شغلي", "أمسكه بلطف وأقول له: تعال نشتريه سوا", "A بس أبلّغ المدير إني دفعت", "أمسكه وأعطيه الحليب على حسابي", "A وأخلي المدير يشوف إني سويت شغلي", "أمسكه، والرحمة بعدها", "A لأن الأمانة ما تتجزأ", "أمسكه وأعلّمه إن الطلب أشرف من السرقة", "A وأقول له: أبوك رجّال، لا تفشله", "أمسكه بس ما أسلّمه للشرطة", "A وأحاول أرجع زميلي للشغل", "أمسكه، القانون قانون", "A بس أكلم المدير عن ظلمه لزميلي", "أمسكه وأشتري له كرتون حليب كامل", "A، المسؤولية ما تعرف عاطفة", "أمسكه وقلبي يتقطع", "A بس بدون فضيحة", "أمسكه، يمكن هذي فرصة أساعد زميلي", "A لأن السكوت يخليه يكررها", "أمسكه وأقول للمدير: أنت السبب", "A، وأتكفل بالحليب كل أسبوع", "أمسكه بهدوء بدون ما أخوّفه", "A لأن الكاميرا ما ترحم", "أمسكه وأوديه لأبوه", "A، وأدعي إن الله يفرجها عليهم", "أمسكه، والصدق منجي", "A وبعدها أستقيل من هالمكان 😤"]}, {"id": "b", "title": "اختاروا B: يدفع عنه", "items": ["أخليه يمشي وأدفع، 12 ريال ما تسوى", "B، الولد جوعان مو حرامي", "أدفع من جيبي وأقول للمدير: دفعها", "B لأن أبوه انظلم من نفس المدير", "أخليه يمشي وأرسل لزميلي مقاضي البيت", "B، الرحمة فوق كل شي", "أدفع وأقول للولد: تعال كل ما احتجت", "B ولو انفصلت، الله ما يضيعني", "أخليه يمشي وأدعي له", "B لأن الطفل ما له ذنب بالظلم", "أدفع وأخلي المدير يفصلني لو يبي", "B، 12 ريال ثمن رخيص لكرامة طفل", "أخليه يمشي وأتصل على زميلي أساعده", "B لأن المدير ظالم وما يستاهل طاعة عمياء", "أدفع، والله يرزقني", "B وأشتري له حليب ثاني بعد", "أخليه يمشي، الكاميرا تشوف إني دفعت", "B، الإنسانية قبل الوظيفة", "أدفع وأقول: هذا ولد زميلنا اللي فصلته", "B لأن الجوع كافر", "أخليه يمشي وأكلم الجمعية الخيرية لهم", "B، اللي يرحم يُرحم", "أدفع من جيبي وأنام مرتاح", "B لأن الطفل بيتذكرني طول عمره", "أخليه يمشي وأوصّي على أبوه بوظيفة", "B، حتى لو انفصلت", "أدفع، والحليب حقه", "B وأسوي له كيس مقاضي كامل", "أخليه يمشي، المدير هو اللي سرق رزقهم", "B لأن العدالة هنا رحمة", "أدفع وأقول للمدير: افصلني لو تقدر", "B، 10 سنين وجوعان؟ لا والله", "أخليه يمشي وأتابع أهله", "B لأن هذا الصح", "أدفع وأبتسم له", "B ولا أخليه يحس إني شفته", "أخليه يمشي وأحط الفلوس بالكاشير", "B وقلبي مرتاح", "أدفع، والله يعوّض", "B ودموعي بعيوني 😢"]}, {"id": "e", "title": "ردود عامة وعاطفية وتفاعل", "items": ["الولد كسر خاطري 💔", "المدير الظالم هو السبب الأول", "12 ريال وكل هالقصة 😢", "الله لا يجوّع أحد", "أرسلتها لأخوي الطيب", "الحارس بطل في الحالتين", "وش صار للزميل المفصول؟", "قصة إنسانية", "الرسم جميل والسوبرماركت ملوّن", "نبي جزء ثاني", "الحمدلله على النعمة", "كل يوم نشوف مواقف مثل كذا", "التعليقات تبيّن طيبة الناس", "موقف صعب جداً", "الكاميرا زادت التوتر", "أبكتني", "أحب القصص الإنسانية", "فكرة رهيبة", "هذي من أحسن الحلقات", "قرارك ❤️"]}];
+let used={};try{used=JSON.parse(localStorage.getItem("used27")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("used27",JSON.stringify(used))}catch(e){}};
+const bar=document.getElementById("bar"),list=document.getElementById("list"),prog=document.getElementById("prog"),toast=document.getElementById("toast");
+let n=0;const total=DATA.reduce((a,c)=>a+c.items.length,0);
+DATA.forEach(c=>{const a=document.createElement("a");a.href="#"+c.id;a.textContent=c.title.split(":")[0].split("(")[0].trim();bar.appendChild(a);
+const s=document.createElement("section");s.id=c.id;s.innerHTML="<h2>"+c.title+" <span>"+c.items.length+" رد</span></h2>";const ol=document.createElement("ol");
+c.items.forEach(t=>{n++;const key=c.id+":"+t;const li=document.createElement("li");if(used[key])li.classList.add("done");
+const num=document.createElement("span");num.className="n";num.textContent=n;const p=document.createElement("p");p.textContent=t;
+const b=document.createElement("button");b.type="button";b.textContent=used[key]?"تم ✓":"نسخ";
+b.addEventListener("click",()=>{const ok=()=>{used[key]=1;save();li.classList.add("done");b.textContent="تم ✓";show("تم النسخ ✅");upd()};
+const sel=()=>{const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){show("النص محدد، انسخه يدوياً")}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()});
+li.append(num,p,b);ol.appendChild(li)});s.appendChild(ol);list.appendChild(s)});
+function upd(){const u=Object.keys(used).length;prog.innerHTML="استخدمت "+u+" من "+total+' <button type="button" id="reset">ابدأ من جديد</button>';document.getElementById("reset").onclick=()=>{used={};save();document.querySelectorAll("li.done").forEach(l=>{l.classList.remove("done");l.querySelector("button").textContent="نسخ"});upd()}}
+let tt;function show(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)}
+upd();
+</script>
