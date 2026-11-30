@@ -4,21 +4,6 @@ const b=[0,Ls(1)-.05,Ls(2)-.05,Ls(3)-.05,Ls(4)-.05,Ls(5)-.05,Ls(6)-.05,END+0.01]
 const rel=(i,k)=>Ls(i)-b[k];
 const wd=(i,k)=>TIMING.lines[i].words[Math.min(k,TIMING.lines[i].words.length-1)].s;
 KEY=['فصلني','مفتوح','برّا…','أمثالك.','مليونين','الحرامي…','الغلطان.','فهد','فهد.','A:','B:'];
-// ---- big phone with cracked corner; fn draws screen in local coords (600x1140, origin centre)
-function bigPhone(x,cx,cy,sc,rot,fn,glow=1){x.save();x.translate(cx,cy);x.rotate(rot);x.scale(sc,sc);
- x.shadowColor=`rgba(120,200,255,${.55*glow})`;x.shadowBlur=90;x.fillStyle='#0b0d12';x.beginPath();x.roundRect(-330,-600,660,1200,84);x.fill();x.shadowBlur=0;
- x.strokeStyle='#454c59';x.lineWidth=10;x.stroke();
- x.save();x.beginPath();x.roundRect(-300,-570,600,1140,62);x.clip();const g=x.createLinearGradient(0,-570,0,570);g.addColorStop(0,'#172a44');g.addColorStop(1,'#0a111d');x.fillStyle=g;x.fillRect(-300,-570,600,1140);
- fn(x);
- x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=3;const r=rnd(11);for(let i=0;i<8;i++){x.beginPath();let px=300,py=-570;x.moveTo(px,py);for(let k=0;k<5;k++){px-=18+r()*70;py+=14+r()*60*(i/3+.4);x.lineTo(px,py)}x.stroke()}
- x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.moveTo(-300,-570);x.lineTo(60,-570);x.lineTo(-300,200);x.fill();
- x.restore();x.fillStyle='#000';x.beginPath();x.roundRect(-70,-555,140,32,16);x.fill();x.restore()}
-function statusBar(x){rich(x,[['11:47',C.paper]],-200,-505,32,{weight:700});rich(x,[['▮▮▮ 🔋',C.paper]],190,-505,26,{weight:700})}
-// chat bubble inside phone; side 1 = incoming (right), -1 = outgoing
-function cMsg(x,y,txt,k,opt={}){if(k<=0)return;const w=opt.w||500,h=opt.h||110,side=opt.side||1,cx=side*(300-w/2-24);x.save();x.globalAlpha=clamp(k*3);const s=lerp(.6,1,back(clamp(k)));x.translate(cx,y);x.scale(s,s);
- pill(x,0,0,w,h,30,opt.fill||'#22313f',opt.stroke||null,opt.lw||5);rich(x,[[txt,opt.col||C.paper]],0,4,opt.fs||38,{weight:800,maxW:w-40});x.restore()}
-function chatHead(x,name,col){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(-300,-470,600,110);x.fillStyle=col;x.beginPath();x.arc(220,-415,34,0,7);x.fill();rich(x,[[name,C.paper]],40,-412,38,{weight:800})}
-function staff(x,t,gy,s,face){[120,260,860,990].forEach((px,i)=>drawStick(x,{...BASE,...COW(i),x:px,y:gy-200*s,ground:gy,s,face,look:i<2?1:-1,shadow:false},t+i*.3))}
 const S=[
 // 0 HOOK — phone in hand, notification 2,000,000, boss wallpaper
 {t0:b[0],t1:b[1],draw(x,lt){bgOffice(x,lt,'#10131a');

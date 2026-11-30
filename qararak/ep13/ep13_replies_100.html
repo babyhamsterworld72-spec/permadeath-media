@@ -1,0 +1,60 @@
+<title>ردود رسّبني… والحين أنا الفاحص</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@800&display=swap">
+<style>
+/* layout: single mobile column, sticky category chips, tap-to-copy rows */
+:root{--bg:#F3F4F8;--card:#FFFFFF;--fg:#1B1E2B;--muted:#6A6F85;--line:#E1E3EC;--accent:#F2A900;--accentfg:#1B1E2B;--ok:#1F9D55;--okbg:#E5F6EC;
+--display:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1{font-family:var(--display);font-size:1.9rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.prog{font-size:.85rem;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.prog button{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 6px}
+section{margin-top:22px;scroll-margin-top:60px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 span{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li .n{color:var(--muted);font-size:.8rem;min-width:2.2em;font-variant-numeric:tabular-nums}
+li p{margin:0;flex:1;min-width:0;line-height:1.6;user-select:all}
+li button{flex:none;font:600 .85rem var(--body);background:var(--accent);color:var(--accentfg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+li button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+li.done{background:var(--okbg)}
+li.done button{background:var(--ok);color:var(--card)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<div class="wrap">
+<h1>ردود «رسّبني… والحين أنا الفاحص»</h1>
+<p class="sub">100 رد لفيديو «رسّبني… والحين أنا الفاحص»: 40 لاختيار A و40 لاختيار B و20 عامة وعاطفية. اضغط «نسخ» والصقه كرد، والرد اللي نسخته يصير أخضر عشان ما تكرره. في إنستقرام رد كل دقيقة تقريباً عشان ما يوقف ردودك.</p>
+<nav class="bar" id="bar"></nav>
+<p class="prog" id="prog"></p>
+<div id="list"></div>
+</div>
+<div class="toast" id="toast">تم النسخ ✅</div>
+<script>
+const DATA=[{"id": "a", "title": "اختاروا A: يعطيه الدرجة", "items": ["عشان البنت، مو عشانه 🤍", "الرحمة أكبر من الانتقام 🤲", "A لأن غسيل الكلى ما ينتظر ⏳", "أكون أنا الأستاذ اللي ما كانه هو 💯", "درجة وحدة ممكن تنقذ بنت 🥺", "A وأقول له: أنا الطالب اللي رسّبته 😌", "الدنيا دوّارة، وأنا أختار أكون أحسن 🔄", "A لأن ربي عوضني بغير البعثة 🤲", "الانتقام ما يرجّع البعثة 💔", "A بس بعد ما يعيد الإشارة قدامي ✅", "البنت ما لها ذنب في ظلم أبوها 🤍", "A وأدعي له يتعلم من غلطه 🙏", "القانون وضعوه عشان الناس، مو ضدهم ⚖️", "A لأن الكبير يعفو 💪", "لو رسّبته أصير مثله بالضبط 😔", "A وأنا قلبي مرتاح 😌", "خلّ ضميرك يرتاح، مو كبرياءك 🤍", "A لأن أمها توفت والبنت ما لها غيره 💔", "الرحمة ما تنقص من حقك شي 🤲", "A وهذا أحلى انتقام: إنك أرحم منه 😏", "غلطة إشارة وحدة ما تستاهل حياة بنت 🚦", "A لأن الله يرحم الراحمين 🤲", "ما أبي أكون سبب تعب بنت مريضة 🥺", "A وأقول له: القوانين قوانين… بس الرحمة أكبر 😌", "الدرجة الوحدة اللي رفضها، أنا أعطيها 💯", "A لأن مواقف زي هذي تكشف معدنك 💎", "خلّه يعرف قيمة الدرجة الوحدة 😏", "A بدون ما يدري مين أنا 🤫", "ربك يجزيك خير على هالموقف 🤲", "A لأن الماضي راح والبنت حاضر 🤍", "ما أعاقب البنت بغلطة أبوها 🚫", "A وأحس إني ارتحت من شي قديم 😌", "الإنسانية قبل القوانين 🤍", "A لأن الفحص يتعاد بعدين بس العلاج لا ⏳", "أكسب أجر بدل ما أكسب انتقام 🤲", "A وأطلب منه يعتذر لطلابه الجدد 🙏", "العفو عند المقدرة 💪", "A وربي يشفي بنته 🤲", "هذي فرصتك تكون أكبر منه 👑", "A بدون تردد 💯"]}, {"id": "b", "title": "اختاروا B: يرسّبه", "items": ["القوانين قوانين، هو اللي علّمني 😏", "B لأن السلامة على الطريق أهم من أي ظرف 🚦", "نسيان الإشارة ممكن يقتل أحد 🚨", "B وأقول له جملته بالحرف 😌", "العدل يطبق على الكل ⚖️", "B لأن الرخصة مسؤولية مو عطف 🚗", "لو نجّحته وسوّى حادث؟ مين يتحمل؟ 😨", "B وأعطيه موعد إعادة قريب 📅", "ما أبيع ضميري المهني لأي سبب ⚖️", "B لأن بنته تستاهل أبو يسوق صح 🤍", "القانون ما يفرق بين صاحب ظرف وغيره ⚖️", "B وأساعده يلقى سايق مؤقت 🤝", "هو علّمني إن الدرجة الوحدة تفرق 📏", "B لأني ما أبي أكون فاحص يمشّي غلط ❌", "العدل مو انتقام، العدل عدل ⚖️", "B وأدعي لبنته بالشفاء 🤲", "لو كان رحمني يومها كان رحمته اليوم 😔", "B لأن غيره رسب على نفس الغلطة 🚦", "الأمانة الوظيفية فوق كل شي 💼", "B وأقول له: ارجع الأسبوع الجاي وأنت جاهز ✅", "السواقة غلط تعرض بنته للخطر نفسها 🚗", "B لأن قصة البنت ممكن تكون عشان يعدّي 🤔", "هذا اسمه عدالة، مو حقد 💯", "B والدنيا دوّارة فعلاً 🔄", "ما أعدّي غلطة على حساب أرواح الناس 🚨", "B لأن الرخصة ما تنعطى بالدموع 💔", "خلّه يذوق نفس الطعم مرة وحدة 😏", "B بس بأدب واحترام 🤝", "ضميري ما يسمح أنجّح واحد غلط 😔", "B لأن هذا شغلي وأنا مؤتمن عليه 💼", "القانون يحمي الكل، حتى بنته 🛡️", "B وأقول له الدرجة الوحدة تفرق، صح؟ 😌", "ما أقبل الواسطة العاطفية 🚫", "B لأن الطريق ما يرحم 🚗", "العدل اللي طلبته منه يومها، أطبقه اليوم ⚖️", "B وأتابع بنفسي موعده الجاي 📅", "إذا رحمته الحين أظلم اللي رسّبتهم قبل 😕", "B لأن القواعد هي اللي تخلي المجتمع يمشي 🏛️", "الحق حق، حتى لو كان صعب 💯", "B بدون تردد 💯"]}, {"id": "e", "title": "ردود عامة وعاطفية وتفاعل", "items": ["أصعب امتحان مو على الأستاذ، على الفاحص 😅", "الله يشفي كل مريض 🤲", "كل الاحترام لجماعة A وجماعة B 🤍", "منشن أستاذك اللي ما تنساه 👀", "لو أنت الفاحص وش بتسوي؟ 🤔", "الدرجة الوحدة غيرت حياة ناس كثير 💔", "مين عنده حل ثالث؟ 👇", "ربي يعوض كل طالب انظلم 🤲", "نورت 🤍", "تعليقك في الصميم 👌", "القرار صعب وحقك تحتار 😅", "C: أعيد له الفحص بنفسي بكرة؟ 🤔", "الدنيا دوّارة فعلاً 🔄", "تابعنا، كل يوم قرار جديد 🔔", "رأيك يهمنا 🤍", "كل واحد عنده أستاذ ما ينساه 😅", "قصة تصير أكثر مما تتوقع 💔", "حلو إنك فكرت قبل ما تختار 👏", "أرسلها لزميلك من أيام المدرسة 👀", "كلامك يلمس الواقع 🥺"]}];
+let used={};try{used=JSON.parse(localStorage.getItem("used13")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("used13",JSON.stringify(used))}catch(e){}};
+const bar=document.getElementById("bar"),list=document.getElementById("list"),prog=document.getElementById("prog"),toast=document.getElementById("toast");
+let n=0;const total=DATA.reduce((a,c)=>a+c.items.length,0);
+DATA.forEach(c=>{const a=document.createElement("a");a.href="#"+c.id;a.textContent=c.title.split(":")[0].split("(")[0].trim();bar.appendChild(a);
+const s=document.createElement("section");s.id=c.id;s.innerHTML="<h2>"+c.title+" <span>"+c.items.length+" رد</span></h2>";const ol=document.createElement("ol");
+c.items.forEach(t=>{n++;const key=c.id+":"+t;const li=document.createElement("li");if(used[key])li.classList.add("done");
+const num=document.createElement("span");num.className="n";num.textContent=n;const p=document.createElement("p");p.textContent=t;
+const b=document.createElement("button");b.type="button";b.textContent=used[key]?"تم ✓":"نسخ";
+b.addEventListener("click",()=>{const ok=()=>{used[key]=1;save();li.classList.add("done");b.textContent="تم ✓";show("تم النسخ ✅");upd()};
+const sel=()=>{const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){show("النص محدد، انسخه يدوياً")}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()});
+li.append(num,p,b);ol.appendChild(li)});s.appendChild(ol);list.appendChild(s)});
+function upd(){const u=Object.keys(used).length;prog.innerHTML="استخدمت "+u+" من "+total+' <button type="button" id="reset">ابدأ من جديد</button>';document.getElementById("reset").onclick=()=>{used={};save();document.querySelectorAll("li.done").forEach(l=>{l.classList.remove("done");l.querySelector("button").textContent="نسخ"});upd()}}
+let tt;function show(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)}
+upd();
+</script>
