@@ -1,0 +1,60 @@
+<title>ردود أخوك يتهمك</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Tajawal:wght@800&display=swap">
+<style>
+/* layout: single mobile column, sticky category chips, tap-to-copy rows */
+:root{--bg:#F3F4F8;--card:#FFFFFF;--fg:#1B1E2B;--muted:#6A6F85;--line:#E1E3EC;--accent:#F2A900;--accentfg:#1B1E2B;--ok:#1F9D55;--okbg:#E5F6EC;
+--display:"Tajawal","IBM Plex Sans Arabic",system-ui,sans-serif;--body:"IBM Plex Sans Arabic",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10121A;--card:#1A1D29;--fg:#ECEDF3;--muted:#9A9FB5;--line:#2A2E3E;--accent:#F5B82E;--accentfg:#10121A;--ok:#4ADE80;--okbg:#14301F;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;direction:rtl}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+h1{font-family:var(--display);font-size:1.9rem;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:8px;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.bar a{flex:none;text-decoration:none;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;white-space:nowrap}
+.prog{font-size:.85rem;color:var(--muted);margin:6px 0 0;font-variant-numeric:tabular-nums}
+.prog button{font:inherit;color:var(--muted);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 6px}
+section{margin-top:22px;scroll-margin-top:60px}
+h2{font-family:var(--display);font-size:1.15rem;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+h2 span{font-family:var(--body);font-size:.8rem;color:var(--muted);font-weight:400}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+li{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+li .n{color:var(--muted);font-size:.8rem;min-width:2.2em;font-variant-numeric:tabular-nums}
+li p{margin:0;flex:1;min-width:0;line-height:1.6;user-select:all}
+li button{flex:none;font:600 .85rem var(--body);background:var(--accent);color:var(--accentfg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+li button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+li.done{background:var(--okbg)}
+li.done button{background:var(--ok);color:var(--card)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<div class="wrap">
+<h1>ردود «أخوك يتهمك»</h1>
+<p class="sub">100 رد لفيديو «أخوك يتهمك»: 40 لاختيار A و40 لاختيار B و20 عامة وعاطفية. اضغط «نسخ» والصقه كرد، والرد اللي نسخته يصير أخضر عشان ما تكرره. في إنستقرام رد كل دقيقة تقريباً عشان ما يوقف ردودك.</p>
+<nav class="bar" id="bar"></nav>
+<p class="prog" id="prog"></p>
+<div id="list"></div>
+</div>
+<div class="toast" id="toast">تم النسخ ✅</div>
+<script>
+const DATA=[{"id": "a", "title": "اختاروا A: تشغّل التسجيل", "items": ["A، الحق لازم يبان مهما كان", "تشغّله، أبوك من حقه يعرف إنك نفّذت كلامه", "A، أخوك ظلمك قدام الكل، والرد يكون قدام الكل", "شغّله، البيت مو له لحاله", "A، أبوك بيفخر إنك سويت اللي قاله", "تشغّل التسجيل وتقفل الموضوع للأبد", "A، السكوت هنا يضيّع حقك وحق إخوانك", "شغّله، وخلّ العايلة تشوف مين الطماع", "A، أبوك قوي، بيتحمّل يسمع كلمته", "تشغّله بس بعد ما تكلم أبوك بروحك", "A، مليونين ما تنترك لواحد كذّاب", "شغّله، العدل ما يجامل", "A، لأن أخوك ما بيوقف لو سكتّ", "تشغّله، وتقول لأبوك: أنا سويت اللي طلبته", "A، كلمة أبوك هي شهادتك", "شغّله، والناس بتعرف إنك ما تركته", "A، الكذب ما يبني بيت", "تشغّل التسجيل قدام الكل، والحق يتكلم", "A، ولدك لازم يكبر وهو يعرف إن أبوه بطل", "شغّله، الوداع صار فرحة لأنه عاش 🤍", "A، اللي يهمس لأبوه وهو مريض ما يستاهل سكوتك", "تشغّله وتسامح أخوك بعدين لو اعتذر", "A، الحقيقة توجع بس تشفي", "شغّله، والبيت يرجع لأهله كلهم", "A، أخوك تمادى، لازم وقفة", "تشغّله، وأبوك يحضنك بعدها أكيد", "A، العايلة كلها لازم تسمع", "شغّله، الظلم ما يتسكت عنه", "A، لأنك ما سويت شي غلط أصلاً", "تشغّله بهدوء، بدون فضايح زيادة", "A، حتى أبوك بيبي يعرف الحقيقة", "شغّله، وخلّ أخوك يشرح للعايلة", "A، السمعة أهم من أي شي", "تشغّل التسجيل وتطلع رافع راسك", "A، أبوك قال كلمة رجال، خلها تنسمع", "شغّله، المليونين مو قضيتك… قضيتك اسمك", "A، الصدق منجاة", "تشغّله، أخوك جاب العار لنفسه", "A، ما أخلي أحد يتهمني بأبوي", "شغّله، والحمد لله إنه عاش يسمعه"]}, {"id": "b", "title": "اختاروا B: تسكت عشان أبوك", "items": ["B، قلب أبوك أهم من أي بيت", "تسكت، أبوك بالعناية ما يتحمّل يسمع وداعه", "B، الحق يبان بوقته", "تسكت وتكلم أخوك لحاله", "B، البيت يروح ويجي، أبوك ما يتعوض", "تسكت، وتخلي الله يجيب حقك", "B، ما أبي أبوي يرجع يعيش لحظة الغرق", "تسكت عشان أبوك، والتسجيل تحتفظ فيه", "B، فضح أخوك يكسر العايلة", "تسكت الحين، وتشغّله لو وصلت للمحكمة", "B، رضا أبوك أغلى من مليونين", "تسكت، أبوك يعرف قلبك حتى لو ما تذكّر", "B، الصبر مفتاح الفرج", "تسكت، وتخلي العايلة تشوف أفعالك", "B، صحة أبوك قبل كل شي", "تسكت، والحق بيظهر لحاله", "B، أخوك أخوك مهما سوى", "تسكت وتعطي أخوك فرصة يتراجع", "B، ما أخلي أبوي يبكي على نفسه", "تسكت، وتكلم أبوك بعد ما يطلع من العناية", "B، الرجولة إنك تتحمّل", "تسكت، البيت مو أغلى من راحة أبوك", "B، الله ما يضيّع حق أحد", "تسكت، وتوري التسجيل لعمّك بس", "B، الفضايح تهدم البيوت قبل الورق", "تسكت، وولدك بيعرف الحقيقة لما يكبر", "B، أبوك قدّم روحه، أنت قدّم سكوتك", "تسكت، وتخلي أخوك يعيش مع ضميره", "B، وداع الأب يوجع، ما أبيه يسمعه", "تسكت، والحق تاخذه بالهداوة", "B، لو شغّلته يمكن أبوي يتعب", "تسكت ودعوة أبوك تكفيك", "B، القلب أهم من الاسم", "تسكت، وتقول لأخوك: الله يسامحك", "B، العايلة تبقى، الفلوس تروح", "تسكت، أبوك بيعرف لحاله يوم", "B، أنا أعرف الحقيقة وهذا يكفيني", "تسكت، وتحفظ التسجيل لولدك", "B، بر الوالدين قبل كل شي", "تسكت، البيت مو بيتك أصلاً لين يقرر أبوك"]}, {"id": "e", "title": "ردود عامة وعاطفية وتفاعل", "items": ["الحمد لله إن أبوك عاش 🤍", "أصعب شي: أخوك يكون هو العدو 💔", "قسم: جماعة A لايك هنا ❤️ وجماعة B ردّوا تحت 👇", "سؤال: لو أنت الأب، تبي تسمع التسجيل؟ 👀", "هذا القرار ما له جواب سهل 😔", "شاركها لأحد عنده أخو مثله 👀", "ردّك واقعي جداً 👏", "والله إن البيوت تنهدم بسبب الورث 😢", "تخيّل أبوك يصحى ويسمع صوته يودّعك…", "كلامك من القلب 🤍", "مين مر بموقف مشابه بالعايلة؟ 👇", "رأيك محترم حتى لو اختلفنا 🤝", "ودّك نسوي جزء: أبوك يصحى؟ 🔥", "سؤال: لو البيت 200 ألف بس، يتغيّر قرارك؟ 🤔", "العايلة نعمة… لين يدخل الطمع 😮‍💨", "أكثر تعليق حسّيته ❤️", "الله يحفظ آباءكم 🤲", "اكتب لنا وش كنت بتقول لأخوك لو قدامك 👇", "هذا اللي حيّرنا كلنا 😅", "شكراً إنك معنا 🙏"]}];
+let used={};try{used=JSON.parse(localStorage.getItem("used43")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("used43",JSON.stringify(used))}catch(e){}};
+const bar=document.getElementById("bar"),list=document.getElementById("list"),prog=document.getElementById("prog"),toast=document.getElementById("toast");
+let n=0;const total=DATA.reduce((a,c)=>a+c.items.length,0);
+DATA.forEach(c=>{const a=document.createElement("a");a.href="#"+c.id;a.textContent=c.title.split(":")[0].split("(")[0].trim();bar.appendChild(a);
+const s=document.createElement("section");s.id=c.id;s.innerHTML="<h2>"+c.title+" <span>"+c.items.length+" رد</span></h2>";const ol=document.createElement("ol");
+c.items.forEach(t=>{n++;const key=c.id+":"+t;const li=document.createElement("li");if(used[key])li.classList.add("done");
+const num=document.createElement("span");num.className="n";num.textContent=n;const p=document.createElement("p");p.textContent=t;
+const b=document.createElement("button");b.type="button";b.textContent=used[key]?"تم ✓":"نسخ";
+b.addEventListener("click",()=>{const ok=()=>{used[key]=1;save();li.classList.add("done");b.textContent="تم ✓";show("تم النسخ ✅");upd()};
+const sel=()=>{const r=document.createRange();r.selectNodeContents(p);const g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand("copy");ok()}catch(e){show("النص محدد، انسخه يدوياً")}};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else sel()});
+li.append(num,p,b);ol.appendChild(li)});s.appendChild(ol);list.appendChild(s)});
+function upd(){const u=Object.keys(used).length;prog.innerHTML="استخدمت "+u+" من "+total+' <button type="button" id="reset">ابدأ من جديد</button>';document.getElementById("reset").onclick=()=>{used={};save();document.querySelectorAll("li.done").forEach(l=>{l.classList.remove("done");l.querySelector("button").textContent="نسخ"});upd()}}
+let tt;function show(m){toast.textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1400)}
+upd();
+</script>
