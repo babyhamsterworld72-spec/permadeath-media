@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Tajawal";font-weight:400;src:url(fonts/tajawal-arabic-400-normal.woff2)}
+@font-face{font-family:"Tajawal";font-weight:700;src:url(fonts/tajawal-arabic-700-normal.woff2)}
+@font-face{font-family:"Tajawal";font-weight:900;src:url(fonts/tajawal-arabic-900-normal.woff2)}
+@font-face{font-family:"TajawalL";font-weight:400;src:url(fonts/tajawal-latin-400-normal.woff2)}
+@font-face{font-family:"Noto Naskh Arabic";font-weight:400;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2)}
+@font-face{font-family:"Noto Naskh Arabic";font-weight:700;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2)}
+@font-face{font-family:"Tajawal";font-weight:400;unicode-range:U+0000-00FF,U+2000-206F;src:url(fonts/tajawal-latin-400-normal.woff2)}
+@font-face{font-family:"Tajawal";font-weight:700;unicode-range:U+0000-00FF,U+2000-206F;src:url(fonts/tajawal-latin-700-normal.woff2)}
+@font-face{font-family:"Tajawal";font-weight:900;unicode-range:U+0000-00FF,U+2000-206F;src:url(fonts/tajawal-latin-900-normal.woff2)}
+body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script src="engine.js"></script>
+<script>
+const v=new URLSearchParams(location.search).get('v');
+const s=document.createElement('script'); s.src=v+'.js'; document.body.appendChild(s);
+window.ready=(async()=>{await new Promise(r=>s.onload=r);
+ const fams=['400 20px Tajawal','700 20px Tajawal','900 20px Tajawal','400 20px "Noto Naskh Arabic"','700 20px "Noto Naskh Arabic"','400 20px TajawalL'];
+ for(const f of fams) await document.fonts.load(f,'نص abc 123');
+ window.ctx=document.getElementById('c').getContext('2d'); return true;})();
+window.grab=(t,q)=>{draw(ctx,t);return document.getElementById('c').toDataURL('image/jpeg',q||0.94);}
+</script></body></html>
