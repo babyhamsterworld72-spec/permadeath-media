@@ -4,7 +4,7 @@ function bigPhone(x,cx,cy,sc,rot,fn,glow=1){x.save();x.translate(cx,cy);x.rotate
  x.strokeStyle='#454c59';x.lineWidth=10;x.stroke();
  x.save();x.beginPath();x.roundRect(-300,-570,600,1140,62);x.clip();const g=x.createLinearGradient(0,-570,0,570);g.addColorStop(0,'#172a44');g.addColorStop(1,'#0a111d');x.fillStyle=g;x.fillRect(-300,-570,600,1140);
  fn(x);
- if(glow!==-1){x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=3;const r=rnd(11);for(let i=0;i<8;i++){x.beginPath();let px=300,py=-570;x.moveTo(px,py);for(let k=0;k<5;k++){px-=18+r()*70;py+=14+r()*60*(i/3+.4);x.lineTo(px,py)}x.stroke()}}
+ if(glow!==-1&&!window.NOCRACK){x.strokeStyle='rgba(255,255,255,.6)';x.lineWidth=3;const r=rnd(11);for(let i=0;i<8;i++){x.beginPath();let px=300,py=-570;x.moveTo(px,py);for(let k=0;k<5;k++){px-=18+r()*70;py+=14+r()*60*(i/3+.4);x.lineTo(px,py)}x.stroke()}}
  x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.moveTo(-300,-570);x.lineTo(60,-570);x.lineTo(-300,200);x.fill();
  x.restore();x.fillStyle='#000';x.beginPath();x.roundRect(-70,-555,140,32,16);x.fill();x.restore()}
 function statusBar(x,tm='11:47'){rich(x,[[tm,C.paper]],-200,-505,32,{weight:700});rich(x,[['▮▮▮ 🔋',C.paper]],190,-505,26,{weight:700})}
