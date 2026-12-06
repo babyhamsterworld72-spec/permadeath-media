@@ -71,11 +71,11 @@ function aptDoor(x,cx,gy,num,lt,shk=0){const[sx,sy]=shk?shake(lt,shk,.25,10):[0,
  x.fillStyle='#111';x.beginPath();x.arc(cx,gy-760,18,0,7);x.fill();x.strokeStyle='#c9a86a';x.lineWidth=5;x.stroke();
  pill(x,cx,gy-860,150,70,10,'#c9a86a');ltr(x,num,cx,gy-856,44,'#2a1e14');x.restore()}
 // corridor seen through a fisheye peephole; fn draws what's in the corridor
-function peephole(x,lt,fn){x.fillStyle='#000';x.fillRect(0,0,W,H);x.save();x.beginPath();x.arc(540,900,470,0,7);x.clip();
+function peephole(x,lt,fn,bgi){x.fillStyle='#000';x.fillRect(0,0,W,H);x.save();x.beginPath();x.arc(540,900,470,0,7);x.clip();
  x.translate(540,900);x.scale(1.08+.02*Math.sin(lt*2),1.08);x.translate(-540,-900);
- const g=x.createLinearGradient(0,400,0,1400);g.addColorStop(0,'#2a2416');g.addColorStop(1,'#0c0b08');x.fillStyle=g;x.fillRect(0,0,W,H);
+ const g=x.createLinearGradient(0,400,0,1400);g.addColorStop(0,'#2a2416');g.addColorStop(1,'#0c0b08');x.fillStyle=g;x.fillRect(0,0,W,H);if(bgi&&ok(bgi))still(x,bgi,lt,4,{z0:1.1,z1:1.16,dark:.2});
  const fl=.75+.25*(Math.sin(lt*23)>.85?0:1);x.fillStyle=`rgba(255,220,150,${.18*fl})`;x.beginPath();x.ellipse(540,480,260,60,0,0,7);x.fill();
- x.fillStyle='#16130d';x.fillRect(0,1200,W,600);fn(x,lt);
+ if(!(bgi&&ok(bgi))){x.fillStyle='#16130d';x.fillRect(0,1200,W,600)}fn(x,lt);
  const v=x.createRadialGradient(540,900,200,540,900,480);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.95)');x.fillStyle=v;x.fillRect(0,0,W,H);x.restore();
  x.strokeStyle='#1a1a1a';x.lineWidth=30;x.beginPath();x.arc(540,900,480,0,7);x.stroke()}
 // old neighbour lady (plain round head + dark headscarf, no face cover)
@@ -109,3 +109,6 @@ function runR(S,qi,hudCfg,aTxt,bTxt,drawA,drawB,cta){const s0=L(qi);
  S.push({t0:s0,t1:END+.01,draw(x,lt){voteR(x,lt,s0,'وش بتسوي؟',aTxt,bTxt,drawA,drawB,qi+1,qi+2,cta)}});
  const T=S.slice(1,-1).map((s,k)=>({at:s.t0,dur:.22,type:['whip','zoom','whipL','flash'][k%4]}));T.push({at:s0,dur:.5,type:'circle',col:C.red});
  boot(S,T,(x,t)=>{if(t<s0){nightHUD(x,t,hudCfg);captions(x,t)}else nightHUD(x,t,{...hudCfg,counter:()=>null});grain(x,t,.05)})}
+
+// image plate with fallback drawing when the shot isn't there yet
+function plate(x,i,lt,d,o,fb){if(ok(i))still(x,i,lt,d,o||{});else if(fb)fb()}
