@@ -1,0 +1,12 @@
+window.__ready=window.__ready.then(()=>{const x=document.getElementById('c').getContext('2d');x.setTransform(1,0,0,1,0,0);const t=0.4;
+ bgOffice(x,t,'#10131a');const g=x.createRadialGradient(470,980,80,470,980,900);g.addColorStop(0,'rgba(255,197,61,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+ drawStick(x,{...BASE,...ME,...P.shock,aL1:-30,aL2:-20,head:-4,x:840,y:1830,s:2.4,face:'shock',look:-1,sweat:true},t);
+ bigPhone(x,440,1000,.72,-.07,(x)=>{statusBar(x);x.save();x.globalAlpha=.55;drawStick(x,{...BASE,...BOSS,...P.armsCross,x:0,y:330,ground:520,s:1.25,face:'sly',look:0,shadow:false},t);x.restore();
+  rich(x,[['11:47',C.paper]],0,-370,120,{weight:300});x.save();x.translate(0,-150);pill(x,0,0,540,250,40,'rgba(20,24,32,.92)',C.gold,5);
+  rich(x,[['🏦 تحويل صادر · الآن','#c9d3e0']],0,-72,32,{weight:700});rich(x,[['2,000,000',C.gold]],0,10,96,{});rich(x,[['من: حساب الشركة','#ff8a80']],0,86,34,{weight:800});x.restore();
+  cMsg(x,140,'المدير: امسح الرسائل 🤫',1,{w:520,fs:34,fill:'rgba(255,255,255,.12)'})},1.3);
+ x.save();x.translate(540,250);x.rotate(-.03);pill(x,0,0,980,200,34,C.gold);rich(x,[['جوال اللي فصلني… بيدي 📱',C.ink]],0,10,76,{maxW:940});x.restore();
+ x.save();x.translate(540,450);x.rotate(.03);pill(x,0,0,760,120,30,C.red);rich(x,[['وفيه سر بمليونين 🤫',C.paper]],0,6,62,{});x.restore();
+ const tg=(cx,cy,l,col,txt)=>{pill(x,cx,cy,380,110,30,col);rich(x,[[l+'  '+txt,C.ink]],cx,cy+6,50,{})};
+ tg(270,1740,'A',C.a,'أسكت');tg(810,1740,'B',C.b,'أفضحه');
+ vignette(x,.55);grain(x,0,.05);return 1});
