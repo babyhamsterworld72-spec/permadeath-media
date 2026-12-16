@@ -182,8 +182,8 @@ def main():
   <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
     <div id="ec-bg" style="position:absolute;inset:0;background:#C8541A"></div>
     <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
-      <div id="ec-logo" style="font-family:'League Gothic';font-size:240px;line-height:1;color:#FBF8F2">UNCHASED</div>
-      <div id="ec-sub" style="font-family:Inter;font-weight:700;font-size:46px;color:#17140F;margin-top:10px">Psychology for men who stopped chasing.</div>
+      <div id="ec-logo" style="font-family:'League Gothic';font-size:200px;line-height:1;color:#FBF8F2;text-align:center">PSYCHOLOGY<br>OF POWER</div>
+      <div id="ec-sub" style="font-family:Inter;font-weight:700;font-size:40px;color:#17140F;margin-top:18px;text-align:center;max-width:1500px">Calm, research-based psychology on respect, attraction and quiet power.</div>
     </div>
   </div>
   <script>const tl = gsap.timeline({{ paused: true }});
@@ -193,7 +193,7 @@ def main():
   window.__timelines["endcard"] = tl;</script></template>"""
     open(os.path.join(P, 'compositions/endcard.html'), 'w').write(ec)
     bug = """<template><style>#root{position:absolute;inset:0}</style><div id="root" data-composition-id="bug" data-width="1920" data-height="1080" data-no-timeline>
-<div style="position:absolute;left:96px;top:66px;font-family:'League Gothic';font-size:50px;letter-spacing:.06em;color:#17140F;opacity:.85"><span style="color:#C8541A">U</span>NCHASED</div></div></template>"""
+<div style="position:absolute;left:96px;top:66px;font-family:'League Gothic';font-size:50px;letter-spacing:.06em;color:#17140F;opacity:.85">PSYCHOLOGY OF <span style="color:#C8541A">POWER</span></div></div></template>"""
     open(os.path.join(P, 'compositions/bug.html'), 'w').write(bug)
     open(os.path.join(P, 'compositions/captions.html'), 'w').write(captions(caps))
     hosts.append(f'<div id="bug" data-composition-id="bug" data-composition-src="compositions/bug.html" data-start="0" data-duration="{vo_end:.2f}" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5"></div>')
