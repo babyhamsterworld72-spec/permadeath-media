@@ -1,6 +1,6 @@
 #!/bin/bash
-O=$1;TP=1.06;D=$(python3 -c "import json;print(json.load(open('tl.json'))['END'])")
-ffmpeg -y -loglevel error -i voice_raw.mp3 -af "atempo=$TP,volume=2.0:enable='between(t,21.6,24.9)',highpass=f=80,equalizer=f=250:t=q:w=1:g=-3,equalizer=f=3000:t=q:w=1:g=4,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.6" -ac 1 -ar 44100 voice_proc.wav
+O=$1;TP=1.0;D=$(python3 -c "import json;print(json.load(open('tl.json'))['END'])")
+ffmpeg -y -loglevel error -i voice_raw.mp3 -af "atempo=$TP,highpass=f=80,equalizer=f=250:t=q:w=1:g=-3,equalizer=f=3000:t=q:w=1:g=4,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,volume=1.6" -ac 1 -ar 44100 voice_proc.wav
 FC="[1:a]apad,asplit=2[v][vsc];[3:a]volume=0.45[m];[2:a]volume=0.85[s];[m][s]amix=inputs=2:normalize=0[bed];[bed][vsc]sidechaincompress=threshold=0.03:ratio=8:attack=15:release=250[bd];[v][bd]amix=inputs=2:normalize=0:duration=first,atrim=0:$D,asetpts=N/SR/TB"
 IN="-i vid.mp4 -i voice_proc.wav -i sfx.wav -i music.wav"
 I=$(ffmpeg -hide_banner $IN -filter_complex "$FC,ebur128[a]" -map "[a]" -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
