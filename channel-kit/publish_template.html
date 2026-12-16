@@ -1,0 +1,196 @@
+<title>Psychology of Power publishing plan</title>
+<meta name="claude:search" content="A publishing plan for a YouTube psychology channel: a channel audit with a clear verdict, a three-a-week upload calendar, and twelve finished long videos, each with its final title, thumbnail text, description with chapters, tags, pinned comment and Spanish dub packaging, plus proposed next videos. Dark green and cream, Arabic interface with English copy blocks ready to paste. Like a content calendar or launch checklist.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4efe6,#101714);--ink:light-dark(#18201d,#ece6da);--mut:light-dark(#5b6560,#a5ada8);
+--deep:#173029;--deep2:#20423a;--cream:#f4efe6;--red:#c4402f;--gold:#d9a54a;
+--card:light-dark(#fffdf8,#18221e);--line:light-dark(#ddd5c6,#2c3a34);--pre:light-dark(#f7f2e8,#0f1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin-inline:auto}
+h1,h2,h3{line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(30px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:19px}
+.en{font-family:Archivo,system-ui,sans-serif;direction:ltr;unicode-bidi:isolate}
+.hero{background:var(--deep);color:var(--cream);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.kick{color:var(--gold);font-weight:700;margin:0 0 6px}
+.verdict{font-size:clamp(22px,3vw,30px);font-weight:700;margin:.2em 0 .6em}
+.verdict b{background:var(--red);color:#fff;padding:0 .25em;border-radius:4px}
+.hero p{color:#d9d3c5;max-width:62ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.fig{background:var(--deep2);border-radius:12px;padding:14px}
+.fig strong{display:block;font:800 clamp(24px,3.4vw,34px)/1.1 Archivo,sans-serif;color:#fff}
+.fig span{font-size:13px;color:#c9c2b2}
+.compass{width:100%;max-width:400px;justify-self:center}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-block:12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:500;min-height:44px;display:flex;align-items:center}
+nav a:hover{border-color:var(--red)}
+html{scroll-padding-top:80px}
+.warn{background:light-dark(#fbe9e5,#2b1714);border-inline-start:5px solid var(--red);padding:16px 18px;border-radius:10px;margin:18px 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}
+.bar .t{position:relative;padding:6px 10px;border-radius:6px;overflow:hidden}
+.bar .t i{position:absolute;inset:0 auto 0 0;background:var(--good,#2f6b5c);opacity:.22;border-radius:6px}
+.bar .t span{position:relative}
+.bar.bad .t i{background:var(--red)}
+.bar b{font:800 15px Archivo,sans-serif;text-align:end}
+ol.steps{padding-inline-start:1.2em;display:grid;gap:10px}
+ol.steps li::marker{color:var(--red);font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);display:block}
+.slot small{color:var(--red);font-weight:700}
+.slot div{font-weight:600;margin-top:4px;line-height:1.35}
+details.v{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+details.v>summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;min-height:44px}
+details.v>summary::-webkit-details-marker{display:none}
+.num{font:800 22px Archivo,sans-serif;color:var(--red);width:2.2em;text-align:center}
+.st{font-size:13px;color:var(--mut)}
+.body{padding:0 18px 20px;display:grid;gap:18px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.th{direction:ltr;aspect-ratio:16/9;background:#f7f2e6;border-radius:10px;border:1px solid var(--line);display:flex;align-items:center;padding:10px;position:relative;color:#111;text-decoration:none}
+.th .o{font:800 clamp(13px,1.6vw,18px)/1.05 Archivo,sans-serif;text-transform:uppercase;max-width:62%}
+.th .o mark{background:var(--red);color:#fff;padding:0 .15em}
+.th .k{position:absolute;top:6px;inset-inline-end:8px;font:800 12px Archivo,sans-serif;color:var(--mut)}
+.th .open{position:absolute;bottom:6px;inset-inline-end:8px;font-size:12px;color:#2f6b5c}
+.blk{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.blk header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:light-dark(#efe8db,#1d2924);font-weight:600}
+pre{margin:0;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 Archivo,system-ui,sans-serif;direction:ltr;text-align:left;background:var(--pre);max-height:340px;overflow-y:auto}
+button.cp{font:600 14px "IBM Plex Sans Arabic",sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;min-height:40px;cursor:pointer}
+button.cp:focus-visible,nav a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.cp.ok{background:#2f6b5c;color:#fff;border-color:#2f6b5c}
+.files{font-size:14px;color:var(--mut)}
+.files code{font-family:Archivo,monospace;color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mut)}
+.mut{color:var(--mut)}
+@media(max-width:760px){.hero .grid,.two{grid-template-columns:1fr}.compass{max-width:220px}.thumbs{grid-template-columns:1fr}.figs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<div dir="rtl" lang="ar">
+<header class="band hero"><div class="in grid">
+ <div>
+  <p class="kick">قناة Psychology of Power · ‎@Psychology-of-Power96</p>
+  <h1>واصل على قناتك الحالية، ولا تبدأ قناة جديدة</h1>
+  <p class="verdict">الفيديوهات الـ12 مكانها هذه القناة، لكنها تحتاج <b>تغيير الشعار</b> قبل الرفع.</p>
+  <p>صُنعت الفيديوهات لخطة اسمها Unchased، وفي كل فيديو شعار UNCHASED في الزاوية وبطاقة نهاية باسمها. مواضيعها هي نفس مواضيع قناتك الناجحة: الهدوء والاحترام والجاذبية. سأعيد تصديرها باسم Psychology of Power، ثم ترفعها حسب الجدول أدناه.</p>
+  <div class="figs">
+   <div class="fig"><strong class="en">7.18M</strong><span>مشاهدة منذ إنشاء القناة، في 94 فيديو</span></div>
+   <div class="fig"><strong class="en">9.3K</strong><span>مشاهدة في آخر 30 يومًا، شورتس وطويل معًا</span></div>
+   <div class="fig"><strong class="en">1.8K</strong><span>أفضل فيديو طويل: Calm People Run The Room</span></div>
+  </div>
+ </div>
+ <svg class="compass" viewBox="0 0 400 400" role="img" aria-label="بوصلة القناة">
+  <circle cx="200" cy="200" r="190" fill="#20423a"/><circle cx="200" cy="200" r="150" fill="none" stroke="#d9a54a" stroke-width="3" opacity=".7"/>
+  <circle cx="200" cy="200" r="118" fill="none" stroke="#d9a54a" stroke-width="1.5" opacity=".45" stroke-dasharray="4 8"/>
+  <g font-family="Archivo" font-weight="800" font-size="30" fill="#f4efe6" text-anchor="middle"><text x="200" y="40">N</text><text x="200" y="384">S</text><text x="372" y="211">E</text><text x="28" y="211">W</text></g>
+  <polygon points="200,58 222,200 200,214 178,200" fill="#c4402f"/><polygon points="200,58 222,200 200,200" fill="#9b2e21"/>
+  <polygon points="200,342 222,200 200,186 178,200" fill="#e9dfc8"/><polygon points="200,342 178,200 200,200" fill="#c8bda4"/>
+  <polygon points="58,200 200,184 214,200 200,216" fill="#8fa79d" opacity=".75"/><polygon points="342,200 200,184 186,200 200,216" fill="#8fa79d" opacity=".75"/>
+  <circle cx="200" cy="200" r="16" fill="#d9a54a"/><circle cx="200" cy="200" r="6" fill="#173029"/>
+ </svg>
+</div></header>
+
+<nav class="scroll band" style="padding-block:10px"><a href="#report">تقرير القناة</a><a href="#plan">ما ينقص</a><a href="#cal">جدول النشر</a><a href="#videos">الفيديوهات الـ12</a><a href="#next">لم تُصنع بعد</a></nav>
+
+<section class="band" id="report"><div class="in">
+ <h2>المشكلة الأساسية: القناة تتنقل بين مواضيع كثيرة، فلم تبنِ جمهورًا يرجع لها</h2>
+ <p>عندك 7.1 ألف مشترك، لكن مجموع مشاهدات الشهر الأخير 9.3 ألف فقط، والفيديو الطويل يحقق عادة بين 20 و600 مشاهدة. معنى ذلك أن أغلب المشتركين لا يشاهدون الفيديوهات الجديدة. السبب الأوضح من الأرقام: القناة تنشر عن البكاء والحيوانات والذكاء والصمت والعلاقات في نفس الأسبوع، فلا يعرف YouTube لمن يقترحها. والنتيجة أن الفيديو الطويل يتراوح بين 6 مشاهدات و1.8 ألف.</p>
+ <p>القناة حققت 7.18 مليون مشاهدة منذ إنشائها، أي أنها نجحت في فترة سابقة، ثم انخفضت إلى 9.3 ألف في الشهر. هذا يرجّح أن المشتركين جاؤوا من محتوى قديم مختلف عن المحتوى الحالي، فلا يهتمون بالفيديوهات الجديدة.</p>
+ <p>القناة تبدو موجهة لمن يريد أن يفهم القوة الهادئة: كيف يحافظ على احترامه وهدوئه في العلاقات والمواقف الصعبة. إن كان جمهورك المقصود غير ذلك فأخبرني.</p>
+ <div class="two">
+  <div>
+   <h3>ما ينجح عندك: الهدوء والاحترام</h3>
+   <div class="bars" id="good"></div>
+  </div>
+  <div>
+   <h3>ما لا ينجح: مواضيع بعيدة عن هذا الخط</h3>
+   <div class="bars" id="bad"></div>
+  </div>
+ </div>
+ <p class="mut" style="font-size:14px;margin-top:14px">المشاهدات عامة من YouTube عبر vidIQ بتاريخ 16 ديسمبر 2026. الرقم بين قوسين هو أداء الفيديو مقارنة بالمعتاد في قناتك. لم أطّلع على نسبة النقر أو مدة المشاهدة أو ساعات المشاهدة، لأن رصيد vidIQ نفد بعد ربط القناة.</p>
+
+ <h3 style="margin-top:28px">لماذا تواصل على هذه القناة ولا تبدأ من الصفر</h3>
+ <ol class="steps">
+  <li><b>عندك 7.1 ألف مشترك و7.18 مليون مشاهدة.</b> شرط الربح يحتاج ألف مشترك فقط، وأنت تجاوزته، والقناة لها تاريخ عند YouTube. قناة جديدة تبدأ من الصفر.</li>
+  <li><b>اسم القناة يناسب ما ينجح فيها.</b> أفضل فيديوهاتك كلها عن القوة الهادئة، والاسم Psychology of Power.</li>
+  <li><b>الفيديوهات الـ12 من نفس المجال.</b> نشرت شورت عن نفس موضوع الفيديو الأول (The Psychology of Men Who Let Women Go) وحقق 7.4 أضعاف المعتاد.</li>
+  <li><b>المشتركون غير النشطين لا يعاقبون القناة.</b> YouTube يقترح الفيديو حسب تفاعل من يراه، لا حسب عدد المشتركين. لكن لا تعتمد عليهم لتحقيق المشاهدات الأولى.</li>
+ </ol>
+</div></section>
+
+<section class="band" id="plan" style="background:light-dark(#ebe3d4,#141e1a)"><div class="in">
+ <h2>ما ينقص القناة لتنجح، بالترتيب</h2>
+ <ol class="steps">
+  <li><b>ثبّت موضوعًا واحدًا: القوة الهادئة والاحترام والعلاقات.</b> أوقف فيديوهات الحيوانات والبكاء والذكاء، فهي الأضعف عندك (من 6 إلى 124 مشاهدة).</li>
+  <li><b>غيّر وصف القناة.</b> الوصف الحالي يقول Psychology explained through animals، والفيديوهات الناجحة ليست عن الحيوانات. اقتراح: <span class="en">Calm, research-based psychology on respect, attraction and the quiet kind of power. New videos every Tuesday, Thursday and Saturday.</span></li>
+  <li><b>ارجع للفيديو الطويل بانتظام.</b> آخر فيديو طويل نُشر في 4 نوفمبر، أي قبل ستة أسابيع. الفيديو الطويل يجلب ساعات المشاهدة المطلوبة للربح (4000 ساعة)، والشورتس وحدها لا تجلبها. ارفع 3 فيديوهات طويلة في الأسبوع مع شورت يومي.</li>
+  <li><b>اجعل كل شورت يقود لفيديو طويل.</b> اقطع من كل فيديو طويل مقطعًا من 45 إلى 60 ثانية، واربطه به من خيار "الفيديو ذو الصلة" في الشورت.</li>
+  <li><b>صور مصغرة بشكل واحد.</b> شخصية واحدة ونص من 2 إلى 4 كلمات وكلمة واحدة ملونة. جرّب أكثر من صورة بخاصية Test &amp; compare في YouTube.</li>
+  <li><b>عناوين بالصيغة التي نجحت عندك:</b> <span class="en">Psychology of X: Why Y</span> أو رقم ثم وعد واضح.</li>
+  <li><b>اشحن رصيد vidIQ.</b> القناة مربوطة الآن، لكن الرصيد نفد قبل أن أقرأ نسبة النقر ومدة المشاهدة الحقيقية. بعد الشحن أضيفها لهذا التقرير.</li>
+ </ol>
+ <div class="warn"><b>قبل الرفع:</b> الفيديوهات الـ12 فيها شعار UNCHASED وبطاقة نهاية باسمه. لا ترفع النسخ التي أرسلتها لك سابقًا. سأعيد تصديرها بشعار Psychology of Power وبطاقة نهاية باسمه، ويستغرق ذلك حوالي 4 ساعات. الدبلجات الإسبانية لا تحتاج تغييرًا.</div>
+</div></section>
+
+<section class="band" id="cal"><div class="in">
+ <h2>جدول النشر: 3 فيديوهات في الأسبوع لمدة 4 أسابيع</h2>
+ <p class="mut">الثلاثاء والخميس والسبت الساعة 7 مساءً بتوقيت غرينتش، وهو نفس توقيت النشر الحالي في قناتك. الترتيب يبدأ بالأقرب لما نجح عندك.</p>
+ <div class="cal" id="calg"></div>
+</div></section>
+
+<section class="band" id="videos" style="padding-top:0"><div class="in">
+ <h2>الفيديوهات الـ12 جاهزة للنشر</h2>
+ <p class="mut">افتح كل فيديو لتنسخ عنوانه ووصفه وتاجزه وتعليقه المثبت. الوصف فيه الفصول بتوقيت الفيديو الفعلي.</p>
+ <div id="vlist"></div>
+</div></section>
+
+<section class="band" id="next" style="background:light-dark(#ebe3d4,#141e1a)"><div class="in">
+ <h2>فيديوهات لم تُصنع بعد</h2>
+ <p>كل الفيديوهات الـ12 من خطة Unchased صُنعت. ملف الدفعات الأخرى الذي فيه V19 وما بعده (الدفعة الثالثة، 15 فيديو) ليس عندي في هذه الجلسة، فأرسله إن أردت إضافته هنا.</p>
+ <p>هذه 8 أفكار مقترحة لم تُصنع بعد، كل واحدة مبنية على شورت أو فيديو نجح في قناتك:</p>
+ <div class="tw"><table class="stack"><thead><tr><th>#</th><th>العنوان المقترح</th><th>مبني على</th><th>مشاهداته</th><th>مقارنة بالمعتاد</th></tr></thead><tbody id="nt"></tbody></table></div>
+</div></section>
+</div>
+
+<script>
+/*DATA*/
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const good=[['Psychology of Dominance: Why Calm People Run The Room',1798,'8.8×'],['The Person Who Cares Less Has the Power',1219,'15×'],['When Someone Disrespects You in Public',1176,'12×'],['Why People Who Prefer Being Alone Often Had This Childhood',1018,'2.6×'],['Do This When Someone Raises Their Voice',964,'10×']];
+const bad=[['What the Lone Wolf Teaches About Distance',14,''],['The Hidden Psychology of People Who Cry Easily',6,''],['The Psychology of People Who Don\'t Post Their Photos Online',20,''],['Why Silent People Are The Most Powerful',23,''],['What a Bear Knows About Hard Seasons',23,'']];
+const bar=(r,cls)=>`<div class="bar ${cls}"><div class="t"><i style="width:${Math.max(3,r[1]/1798*100)}%"></i><span class="en">${esc(r[0])}${r[2]?' ('+r[2]+')':''}</span></div><b>${r[1].toLocaleString('en')}</b></div>`;
+document.getElementById('good').innerHTML=good.map(r=>bar(r,'')).join('');
+document.getElementById('bad').innerHTML=bad.map(r=>bar(r,'bad')).join('');
+document.getElementById('calg').innerHTML=V.map(v=>`<a class="slot" href="#v${v.id}"><small>${esc(v.date)} · الفيديو ${v.order}</small><div class="en">${esc(v.title)}</div></a>`).join('');
+const blk=(h,t)=>`<div class="blk"><header><span>${h}</span><button class="cp" type="button">نسخ</button></header><pre>${esc(t)}</pre></div>`;
+const ov=t=>{const o=esc(t.overlay),a=esc(t.accent);return a&&o.includes(a)?o.replace(a,'<mark>'+a+'</mark>'):o};
+document.getElementById('vlist').innerHTML=V.map((v,i)=>`<details class="v" id="v${v.id}"${i==0?' open':''}><summary><span class="num">${v.order}</span><span><span class="en" style="font-weight:800;font-size:17px;display:block">${esc(v.title)}</span><span class="st">${esc(v.date)} · ${v.dur} دقيقة · جاهز بعد تغيير الشعار</span></span><span class="st">▾</span></summary>
+<div class="body">
+${blk('العنوان',v.title)}
+<p style="margin:0">${esc(v.why)}</p>
+${v.alts.length?blk('عناوين بديلة للاختبار',v.alts.join('\n')):''}
+<div><h3>الصور المصغرة</h3><div class="thumbs">${v.thumbs.map(t=>`${t.url?`<a class="th" href="${esc(t.url)}" target="_blank" rel="noopener">`:'<div class="th">'}<span class="k">${esc(t.k)}</span><span class="o">${ov(t)}</span>${t.url?'<span class="open">افتح الصورة الجاهزة ↗</span></a>':'<span class="open" style="color:var(--mut)">لم تُولَّد بعد</span></div>'}`).join('')}</div>
+<p class="mut" style="font-size:14px;margin:.5em 0 0">ابدأ بالصورة A، وأضف الباقي في Test &amp; compare. الصورة فيها شخصية Unchased، وهي لا تحمل اسمًا فتصلح لقناتك.</p></div>
+${blk('الوصف مع الفصول',v.desc)}
+${blk('التاجز',v.tags)}
+${blk('التعليق المثبت',v.pin)}
+${blk('العنوان بالإسبانية',v.es_title)}
+${blk('الوصف بالإسبانية',v.es_desc)}
+<p class="files">الملفات: <code>${esc(v.file)}</code> · الدبلجة: <code>${esc(v.dub)}</code></p>
+</div></details>`).join('');
+document.getElementById('nt').innerHTML=N.map((n,i)=>`<tr><td>${i+1}</td><td class="en" style="font-weight:700">${esc(n[0])}</td><td class="en">${esc(n[1])}</td><td>${esc(n[2])}</td><td>${esc(n[3])}</td></tr>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button.cp');if(!b)return;const t=b.closest('.blk').querySelector('pre').textContent;
+ const done=()=>{b.textContent='تم النسخ';b.classList.add('ok');setTimeout(()=>{b.textContent='نسخ';b.classList.remove('ok')},1500)};
+ try{navigator.clipboard.writeText(t).then(done,()=>{const r=document.createRange();r.selectNodeContents(b.closest('.blk').querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r)})}catch(err){}});
+}
+</script>
