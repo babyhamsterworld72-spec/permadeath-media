@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>قرارك: 30 فيديو مع تغليف النشر</title>
+<meta name="claude:search" content="ثلاثون فيديو قصير لقناة قرارك مع العنوان والوصف والكلمات المفتاحية ووقت النشر لكل منصة">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>__CSS__</style></head><body>
+<div class="wrap">
+<header><div class="brand"><h1><b>ق</b>رارك</h1><p>30 فيديو مع التغليف الكامل للنشر</p></div></header>
+<div class="prog"><span id="pc"></span><div class="bar"><i id="pb"></i></div></div>
+<label class="start">تاريخ أول فيديو <input type="date" id="sd"></label>
+<p class="note">الفيديوهات هنا بدون تعليق صوتي. غيّر التاريخ لما يجهز الصوت وكل المواعيد تتحرك معه.</p>
+<nav class="pills eps" id="eps" aria-label="الفيديوهات"></nav>
+<main id="main"><p>جاري التحميل…</p></main>
+<details><summary>كيف اخترنا الأوقات والعناوين</summary>
+<ul><li>إنستا 4 العصر: الوقت اللي ثبّتناه لحسابك، وكل الأوقات بتوقيت السعودية (مصر أقل بساعة).</li>
+<li>يوتيوب 9 الليل وفيسبوك 2 الظهر: أعلى ساعات منشورة للسعودية في timetopost.co، وهي تقديرات عامة مو قياس لقناتك.</li>
+<li>تيك توك من 7 إلى 9 الليل حسب اليوم: من دراسات عالمية (Buffer وSprout Social)، ما عندنا بيانات لحسابك هناك.</li>
+<li>العناوين والوصف والكلمات كتبها Claude على نمط أقوى فيديوهات القناة وعلى بيانات vidIQ اللي جمعناها للخطة. تقييم العناوين وأحجام البحث في vidIQ ما اشتغلت لأن الرصيد باقي فيه 1، ويتجدد 9 يناير.</li>
+<li>بعد أول أسبوع راجع أي ساعة جابت أعلى مشاهدة بأول ساعتين وعدّل عليها.</li></ul></details>
+</div><div class="toast" id="toast" role="status">تم النسخ ✓</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=i=>document.getElementById(i);const T=[];
+const box=(text,label,ltr)=>{const i=T.push(text)-1;return `<div class="copy" data-i="${i}"><div class="t"${ltr?' dir="ltr"':''}>${label?`<span class="lb">${esc(label)}</span>`:''}${esc(text)}</div><button class="cb" data-i="${i}">نسخ</button></div>`};
+function fallback(t,ok){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();if(r)ok()}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok))}catch(e){fallback(t,ok)}}
+function flash(b){const o=b.dataset.l||(b.dataset.l=b.textContent);b.textContent='تم ✓';b.classList.add('ok');$('toast').classList.add('on');setTimeout(()=>{b.textContent=o;b.classList.remove('ok');$('toast').classList.remove('on')},1300)}
+function centerPill(){const p=document.querySelector('#eps [aria-pressed=true]'),n=$('eps');if(p){const a=p.getBoundingClientRect(),b=n.getBoundingClientRect();n.scrollLeft+=a.left+a.width/2-b.left-b.width/2}}
+
+const TM=__TM__,NEG=__NEG__;
+const SECS=[['v','الفيديو'],['yt','يوتيوب'],['ig','إنستا'],['tt','تيك توك'],['fb','فيسبوك'],['c','الغلاف'],['r','الردود الـ100']];
+let D=[],pub=ls.get('p30pub',{}),used=ls.get('p30used',{}),ep=ls.get('p30ep',1),sec=ls.get('p30sec','v'),sd=ls.get('p30sd','2026-12-27');
+const DAY=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const dt=n=>{const d=new Date(sd+'T12:00:00');d.setDate(d.getDate()+n-1);return d};
+const dl=n=>{const d=dt(n);return DAY[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const tm=(k,n)=>{const h=+TM[k][dt(n).getDay()].split(':')[0];return (h>12?h-12:h)+':00 '+(h<15?'الظهر':h<18?'العصر':h<20?'المغرب':'الليل')};
+const when=(k,n)=>`<p class="meta">موعد النشر: ${dl(n)}، الساعة ${tm(k,n)}</p>`;
+function body(x){T.length=0;const n=x.n;
+ if(sec==='v')return `<div class="vid"><div class="media"><video src="m/v${x.file}.mp4" poster="m/c${x.file}.jpg" controls playsinline preload="none"></video></div><div><h3 style="margin-top:0">مواعيد ${dl(n)}</h3><div class="times">${[['fb','صفحة فيسبوك'],['ig','إنستا'],['tt','تيك توك'],['yt','يوتيوب شورتس']].map(([k,l])=>`<div><b>${tm(k,n)}</b><span>${l}</span></div>`).join('')}</div><div class="acts"><button class="btn pri" data-dl="m/v${x.file}.mp4" data-fn="qararak_${x.file}.mp4">تحميل الفيديو</button><button class="btn" data-dl="m/c${x.file}.jpg" data-fn="qararak_${x.file}_cover.jpg">تحميل الغلاف</button></div><p class="note">لو ما اشتغل التحميل على جوالك، نفس الفيديو بأعلى جودة مرسل ملف في المحادثة.</p><h3>عنوان الفيديو</h3>${box(x.yt.t,'يوتيوب')}</div></div>`;
+ if(sec==='yt')return when('yt',n)+box(x.yt.t,'العنوان')+box(x.yt.d,'الوصف')+box(x.yt.k,'الكلمات المفتاحية (خانة العلامات Tags)')+`<p class="note">عند الرفع اختر: ليس مخصصاً للأطفال.</p>`;
+ if(sec==='ig')return when('ig',n)+box(x.ig.c,'الكابشن (أول سطر هو العنوان)')+box(x.ig.k,'كلمات البحث (للنص البديل Alt text)')+box(x.ig.p,'التعليق المثبّت');
+ if(sec==='tt')return when('tt',n)+box(x.tt.c,'الوصف (أول سطر هو العنوان)')+box(x.tt.k,'كلمات البحث')+`<p class="note">اكتب أول كلمة بحث كنص فوق الفيديو داخل تيك توك، تساعده يفهم الموضوع.</p>`;
+ if(sec==='fb')return when('fb',n)+box(x.fb.t,'العنوان')+box(x.fb.d,'الوصف')+box(x.fb.k,'كلمات البحث (خانة العلامات)');
+ if(sec==='c')return `<div class="vid"><div class="media"><img class="cov" src="m/c${x.file}.jpg" alt="غلاف ${esc(x.name)}"></div><div><h3 style="margin-top:0">برومبت الغلاف بالإنجليزي</h3>${box(x.cp,'',1)}${box(NEG,'Negative prompt',1)}<p class="note">الغلاف الجاهز على الصفحة. البرومبت لو حبيت تصنع نسخة ثانية.</p></div></div>`;
+ let c=0;return `<div class="short"><p class="note" style="margin-top:0">الرد يخفت بعد نسخه عشان تعرف وش استخدمت.</p>`+x.r.map((g,i)=>`<div class="grp ${['','b','c'][i]}"><i></i>${esc(g[0])}</div>`+g[1].map(r=>{c++;return box(r).replace('<div class="t">',`<div class="t"><span class="num">${c}.</span>`)}).join('')).join('')+'</div>'}
+function render(){const x=D.find(y=>y.n===ep);const done=D.filter(y=>pub[y.n]).length;$('pc').textContent=`نُشر ${done} من 30`;$('pb').style.width=done/30*100+'%';
+ $('eps').innerHTML=D.map(y=>`<button class="pill" data-ep="${y.n}" aria-pressed="${y.n===ep}" aria-label="فيديو ${y.n}: ${esc(y.name)}">${y.n}${pub[y.n]?'<span class="dn"></span>':''}</button>`).join('');
+ $('main').innerHTML=`<h2>${esc(x.name)}</h2><p class="meta">فيديو ${x.n} · ${dl(x.n)}</p><button class="pub${pub[ep]?' on':''}" id="pubBtn" aria-pressed="${!!pub[ep]}"><span class="box">${pub[ep]?'✓':''}</span>${pub[ep]?'تم النشر':'لم يُنشر بعد'}</button><nav class="secs">${SECS.map(([k,l])=>`<button class="pill" data-sec="${k}" aria-pressed="${k===sec}">${l}</button>`).join('')}</nav><section>${body(x)}</section>`;
+ if(sec==='r'){const u=used[ep]||{};document.querySelectorAll('#main .copy').forEach(c=>u[c.dataset.i]&&c.classList.add('done'))}centerPill()}
+let DL=null;try{window.claude?.use?.('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
+async function dodl(b){const l=b.dataset.l||(b.dataset.l=b.textContent);const end=t=>{b.disabled=false;b.textContent=t;setTimeout(()=>b.textContent=l,2500)};if(!DL)return end('حمّله من المحادثة');b.disabled=true;b.textContent='يجهّز الملف…';try{const r=await fetch(b.dataset.dl);if(!r.ok)throw 0;await DL.save({filename:b.dataset.fn,data:await r.blob()});end('تم ✓')}catch(e){end(e&&e.code==='declined'?l:'ما تم، حمّله من المحادثة')}}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-dl]'))return void dodl(b);
+ if(b=q('[data-ep]')){ep=+b.dataset.ep;ls.set('p30ep',ep);render();return}
+ if(b=q('[data-sec]')){sec=b.dataset.sec;ls.set('p30sec',sec);render();return}
+ if(q('#pubBtn')){pub[ep]=!pub[ep];ls.set('p30pub',pub);render();return}
+ if(b=q('.cb'))copy(T[b.dataset.i],()=>{flash(b);if(sec==='r'){(used[ep]=used[ep]||{})[b.dataset.i]=1;ls.set('p30used',used);b.closest('.copy').classList.add('done')}})});
+$('sd').value=sd;$('sd').addEventListener('change',e=>{if(e.target.value){sd=e.target.value;ls.set('p30sd',sd);render()}});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;if(!D.find(x=>x.n===ep))ep=1;render()}).catch(()=>{$('main').textContent='ما انفتحت البيانات. حدّث الصفحة.'});
+}
+</script></body></html>

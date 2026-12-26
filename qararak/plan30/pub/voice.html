@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>قرارك: نصوص التعليق الصوتي</title>
+<meta name="claude:search" content="نصوص التعليق الصوتي لثلاثين فيديو من قرارك مع نبرة ووتيرة كل جملة جاهزة لـElevenLabs">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>__CSS__</style></head><body>
+<div class="wrap">
+<header><div class="brand"><h1><b>ق</b>رارك</h1><p>التعليق الصوتي لـ30 فيديو، جاهز لـElevenLabs</p></div></header>
+<div class="prog"><span id="pc"></span><div class="bar"><i id="pb"></i></div></div>
+<details><summary>إعدادات ElevenLabs قبل ما تبدأ</summary>
+<ul><li>الصوت: Tareq Alharbi، والموديل: Eleven v4. هو اللي يفهم الكلمات اللي بين الأقواس مثل <bdi dir="ltr">[whispers]</bdi> وينفّذها وما ينطقها.</li>
+<li>انسخ نص الفيديو كامل والصقه مرة وحدة، لا تسجّل جملة جملة، عشان يبقى الصوت واحد.</li>
+<li>Stability بالوسط. لو طلع التمثيل زايد ارفعه شوي، ولو طلع بارد نزّله شوي.</li>
+<li>لا تغيّر النقط الثلاث «…»، هي اللي تعطي الوقفة. لو تبي وقفة أطول اكتب <bdi dir="ltr">[pause]</bdi> مكانها.</li>
+<li>لو نطق A وB غلط، اكتبها «إيه» و«بي».</li>
+<li>جرّب فيديو واحد أول واسمعه قبل ما تكمل الباقي.</li>
+<li>سمّ كل ملف برقم الفيديو: 01 ثم 02 وهكذا، وأرسلها لي وأركّبها على المشاهد.</li>
+<li>مجموع النصوص __TOT__ حرف تقريباً مع الأقواس، لكل الفيديوهات بمحاولة وحدة.</li></ul></details>
+<nav class="pills eps" id="eps" aria-label="الفيديوهات"></nav><main id="main"></main>
+</div><div class="toast" id="toast" role="status">تم النسخ ✓</div>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=i=>document.getElementById(i);const T=[];
+const box=(text,label,ltr)=>{const i=T.push(text)-1;return `<div class="copy" data-i="${i}"><div class="t"${ltr?' dir="ltr"':''}>${label?`<span class="lb">${esc(label)}</span>`:''}${esc(text)}</div><button class="cb" data-i="${i}">نسخ</button></div>`};
+function fallback(t,ok){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();if(r)ok()}
+function copy(t,ok){try{navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok))}catch(e){fallback(t,ok)}}
+function flash(b){const o=b.dataset.l||(b.dataset.l=b.textContent);b.textContent='تم ✓';b.classList.add('ok');$('toast').classList.add('on');setTimeout(()=>{b.textContent=o;b.classList.remove('ok');$('toast').classList.remove('on')},1300)}
+function centerPill(){const p=document.querySelector('#eps [aria-pressed=true]'),n=$('eps');if(p){const a=p.getBoundingClientRect(),b=n.getBoundingClientRect();n.scrollLeft+=a.left+a.width/2-b.left-b.width/2}}
+
+const D=__DATA__;let ep=ls.get('v30ep',1),rec=ls.get('v30rec',{});if(!D.find(x=>x.n===ep))ep=1;
+const say=s=>esc(s).replace(/\*([^\s…،.؟:]+)/g,'<b>$1</b>').replace(/\*/g,'');
+const sec=v=>v.toFixed(1).replace(/\.0$/,'')+' ث';
+function render(){T.length=0;const x=D.find(y=>y.n===ep),c=D.filter(y=>rec[y.n]).length;$('pc').textContent=`سُجّل ${c} من 30`;$('pb').style.width=c/30*100+'%';
+ $('eps').innerHTML=D.map(y=>`<button class="pill" data-ep="${y.n}" aria-pressed="${y.n===ep}" aria-label="فيديو ${y.n}: ${esc(y.name)}">${y.n}${rec[y.n]?'<span class="dn"></span>':''}</button>`).join('');
+ $('main').innerHTML=`<h2>${esc(x.name)}</h2><p class="meta">فيديو ${x.n} · الطول المطلوب ${x.dur} ثانية تقريباً · ${x.ch} حرف</p><button class="pub${rec[ep]?' on':''}" id="recBtn" aria-pressed="${!!rec[ep]}"><span class="box">${rec[ep]?'✓':''}</span>${rec[ep]?'تم التسجيل':'لم يُسجّل بعد'}</button><h3>النص الجاهز للصق في ElevenLabs</h3><div class="full">${box(x.full)}</div><h3>المطلوب في كل جملة</h3><div>${x.rows.map((r,i)=>`<div class="row"><div class="hd"><span>الجملة ${i+1}</span><span>${sec(r.t)}${r.w>=.3?' ثم وقفة قصيرة':''}</span></div><div class="say">${say(r.x)}</div><dl><dt>المشهد</dt><dd>${esc(r.s)}</dd><dt>الأداء</dt><dd>${esc(r.h)}</dd><dt>الوسم</dt><dd><span class="tg">${esc(r.g)}</span></dd></dl></div>`).join('')}</div><p class="note">الكلمة البرتقالية هي اللي ينضغط عليها بالصوت، وهي نفسها اللي تكبر على الشاشة.</p><details><summary>النص بدون أوسمة (لأي موديل ثاني)</summary>${box(x.pl)}</details>`;centerPill()}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-ep]')){ep=+b.dataset.ep;ls.set('v30ep',ep);render();return}
+ if(q('#recBtn')){rec[ep]=!rec[ep];ls.set('v30rec',rec);render();return}
+ if(b=q('.cb'))copy(T[b.dataset.i],()=>flash(b))});
+render();
+}
+</script></body></html>

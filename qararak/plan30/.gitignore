@@ -1,2 +1,4 @@
 _p*.html
 __pycache__/
+pub/out/
+pub/lines.json
