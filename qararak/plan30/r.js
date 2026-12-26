@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');const {spawn}=require('child_process');const path=require('path'),fs=require('fs');
+(async()=>{const [html,mode,out,ts]=process.argv.slice(2);const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});pg.on('pageerror',e=>{console.log('ERR',html,e.message)});
+ await pg.goto('file://'+path.resolve(html));await pg.evaluate(()=>window.__ready);const M=await pg.evaluate(()=>window.META);if(!M){console.log('no META',html);process.exit(1)}
+ const grab=(t,q=.92,sc=1)=>pg.evaluate(([t,q,sc])=>{if(t==='cover')window.cover();else window.seek(t);const c=document.getElementById('c');if(sc===1)return c.toDataURL('image/jpeg',q);const d=document.createElement('canvas');d.width=1080*sc;d.height=1920*sc;d.getContext('2d').drawImage(c,0,0,d.width,d.height);return d.toDataURL('image/jpeg',q)},[t,q,sc]).then(s=>Buffer.from(s.split(',')[1],'base64'));
+ if(mode==='shots'){for(const t of ts.split(','))fs.writeFileSync(`${out}_${t}.jpg`,await grab(t==='cover'?t:+t))}
+ else if(mode==='sheet'){// first frame, 2 per scene, vote, cover
+  const T=[0.03];const B=[...M.b,M.dur];for(let i=0;i<B.length-1;i++){const d=B[i+1]-B[i];if(i)T.push(B[i]+Math.min(.45,d*.35));else T.push(B[i]+d*.45);T.push(B[i+1]-.25)}T.push('cover');const fr=[];for(const t of T)fr.push((await grab(t,.85,.25)).toString('base64'));
+  const cols=8;const p2=await b.newPage({viewport:{width:cols*270,height:Math.ceil(fr.length/cols)*480}});await p2.setContent('<body style="margin:0;font-size:0">'+fr.map(f=>`<img width=270 height=480 src="data:image/jpeg;base64,${f}">`).join(''));await p2.waitForTimeout(150);await p2.screenshot({path:out,type:'jpeg',quality:82});console.log(html,'dur',M.dur,'frames',fr.length)}
+ else{fs.writeFileSync(out+'.meta.json',JSON.stringify(M));fs.writeFileSync(path.join(path.dirname(out),'cover.jpg'),await grab('cover',.95));await pg.evaluate(()=>window.seek(0));
+  const n=Math.round(M.dur*30);const ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-framerate','30','-vcodec','mjpeg','-i','-','-c:v','libx264','-crf','20','-maxrate','6M','-bufsize','12M','-preset','fast','-pix_fmt','yuv420p',out],{stdio:['pipe','inherit','inherit']});
+  for(let i=0;i<n;i++){const buf=await grab(i/30);if(!ff.stdin.write(buf))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+ await b.close()})();
