@@ -37,14 +37,15 @@ for n in range(1,31):
     neu=pick(pools['neutral'],20,n*11)
     allr=A+ga+B+gb+neu;assert len(allr)==100 and len(set(allr))==100,(n,len(allr),len(set(allr)))
     tags=p['G'];W=[w.strip() for w in p['W'].split('،')]
-    base=['قرارك','قصص قصيرة','ستيك مان','قصص سعودية','shorts']
-    kw=', '.join(W+base);assert len(kw)<500
+    # search terms picked from vidIQ keyword research (Dec 27, SA volumes); fictional stories, so no «قصص واقعية/حقيقية»
+    base=['قرارك','قصص','قصة','قصص وعبر','قصص عربية','حكايات','قصص انيميشن','قصص سعودية','ستيك مان','shorts']
+    kw=', '.join(dict.fromkeys(W+base));assert len(kw)<500
     assert len(p['T'])<=100,n
     out.append(dict(n=n,e=p['e'],name=L[str(n)]['title'],file=f"{n:02d}",
-      yt=dict(t=p['T'],d=f"{p['S']}\n\n{ab}\n\nاكتب حرفك في التعليقات 👇\n🔁 منشن واحد بيختار عكسك\n\n#قرارك #قصص #shorts",k=kw),
-      ig=dict(c=f"{p['I']}\n\n{p['S']}\n\n{ab}\n\nاكتب حرفك 👇 وأرسلها لواحد بيختار عكسك 🔁\n\n#قرارك #قصص {tags} #السعودية",k='، '.join(W[:5]),p=f"فريق A لايك هنا ❤️ وفريق B ردّوا تحت 👇"),
-      tt=dict(c=f"{p['K']}\nA: {a}\nB: {b}\nاكتب حرفك 👇\n#قرارك #قصص {tags} #ستيكمان",k='، '.join(W[:5])),
-      fb=dict(t=re.sub(r'\s*[^\w\s؟!.…«»،:]+$','',p['K']).strip(),d=f"{p['S']}\n\n{ab}\n\n{p['F']}\n\n#قرارك #قصص {tags.split()[0]}",k=', '.join(W[:4])),
+      yt=dict(t=p['T'],d=f"{p['S']}\n\n{ab}\n\nاكتب حرفك في التعليقات 👇\n🔁 منشن واحد بيختار عكسك\n\nقصص عربية قصيرة، كل قصة وعبرة وقرار صعب.\n\n#قرارك #قصص #shorts",k=kw),
+      ig=dict(c=f"{p['I']}\n\n{p['S']}\n\n{ab}\n\nاكتب حرفك 👇 وأرسلها لواحد بيختار عكسك 🔁\n\n#قرارك #قصص {tags} #السعودية",k='، '.join(W[:5]+['قصص وعبر','قصص عربية']),p=f"فريق A لايك هنا ❤️ وفريق B ردّوا تحت 👇"),
+      tt=dict(c=f"{p['K']}\nA: {a}\nB: {b}\nاكتب حرفك 👇\n#قرارك #قصص {tags} #ستيكمان",k='، '.join(W[:5]+['قصص وعبر','قصص عربية'])),
+      fb=dict(t=re.sub(r'\s*[^\w\s؟!.…«»،:]+$','',p['K']).strip(),d=f"{p['S']}\n\n{ab}\n\n{p['F']}\n\n#قرارك #قصص {tags.split()[0]}",k=', '.join(W[:4]+['قصص وعبر','قصص عربية'])),
       cp=p['C'][0].upper()+p['C'][1:]+'.'+STY.rstrip(),r=[[f'لفريق A: {a}',A+ga],[f'لفريق B: {b}',B+gb],['للمترددين والتعليقات العاطفية',neu]]))
 V=[]
 tot=0
