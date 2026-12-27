@@ -68,3 +68,23 @@ css=open('style.css').read()
 t=open('pub.html').read().replace('__CSS__',css).replace('__TM__',J(TM)).replace('__NEG__',J(NEG));open('out/pub/index.html','w').write(t)
 open('out/pub/data.json','w').write(json.dumps(out,ensure_ascii=False,separators=(',',':')))
 open('out/voice/index.html','w').write(open('voice.html').read().replace('__CSS__',css).replace('__DATA__',J(V)).replace('__TOT__',f'{tot:,}'))
+
+# ready.html: only the voiced episodes (vo/NN.json + files m/NN.mp4, m/NN_ig.mp4), as their own page
+R3=[x for x in out if x['n'] in (1,2,3)]
+q=open('pub.html').read().replace('__CSS__',css).replace('__TM__',J(TM)).replace('__NEG__',J(NEG))
+def sub(a,b,k=1):
+    global q
+    assert q.count(a)>=1,a
+    q=q.replace(a,b)
+sub('<title>قرارك: 30 فيديو مع تغليف النشر','<title>قرارك: أول 3 فيديوهات جاهزة للنشر')
+sub('ثلاثون فيديو قصير لقناة قرارك مع','أول ثلاثة فيديوهات بالصوت لقناة قرارك مع')
+sub('30 فيديو مع التغليف الكامل للنشر','أول 3 فيديوهات بالصوت، جاهزة للنشر')
+sub('الفيديوهات 1 و2 و3 بالصوت، والباقي بدون تعليق صوتي للحين. غيّر التاريخ لما يجهز الصوت وكل المواعيد تتحرك معه.','لو تأخر النشر غيّر التاريخ، وكل المواعيد تتحرك معه.')
+sub('من 30`',"من ${D.length}`");sub('done/30*100','done/D.length*100')
+sub('p30','r3')
+sub('src="m/v${x.file}.mp4"','src="m/${x.file}.mp4"')
+sub('<button class="btn pri" data-dl="m/v${x.file}.mp4" data-fn="qararak_${x.file}.mp4">تحميل الفيديو</button>','<button class="btn pri" data-dl="m/${x.file}.mp4" data-fn="qararak_${x.file}.mp4">فيديو يوتيوب وتيك توك وفيسبوك</button><button class="btn pri" data-dl="m/${x.file}_ig.mp4" data-fn="qararak_${x.file}_instagram.mp4">فيديو إنستا</button>')
+sub('لو ما اشتغل التحميل على جوالك، نفس الفيديو بأعلى جودة مرسل ملف في المحادثة.','نسخة إنستا يبدأ أول جزء من الثانية فيها بالغلاف، عشان يطلع هو الغلاف. لو ما اشتغل التحميل على جوالك، نفس الملفات مرسلة في المحادثة.')
+i=q.index('<li>الكلمات المفتاحية العامة');q=q[:i]+'<li>الكلمات المفتاحية العامة من بحث vidIQ يوم 27 ديسمبر. العناوين والوصف كتبها Claude، وقيّمنا عنوان الأول في vidIQ: 78 من 100. عنوان الثاني والثالث ما تقيّموا.'+q[q.index('</li>',i):]
+os.makedirs('out/ready',exist_ok=True);open('out/ready/index.html','w').write(q)
+open('out/ready/data.json','w').write(json.dumps(R3,ensure_ascii=False,separators=(',',':')))

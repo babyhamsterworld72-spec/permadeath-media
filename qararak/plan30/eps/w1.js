@@ -22,52 +22,46 @@ EPS[1]={date:'الأحد 27 ديسمبر',title:'راتب مديرك نزل بح
  ],vote:{a:'ترجّعها الآن',b:'لين يرجع حقك',A:[['me',330,[[0,'holdOut',{face:'happy',squint:true}]],{hold:'cash'}],['boss',740,[[0,'celebrate',{face:'happy'}]]]],B:[['me',330,[[0,'armsCross',{face:'sly',look:1}]]],['boss',740,[[0,'shock',{face:'shock',sweat:true}]]]]},cover:{s:0,t:1.5,title:['راتب مديرك','نزل بحسابك!'],a:'ترجّعها',b:'حقي أول'}};
 
 EPS[2]={date:'الاثنين 28 ديسمبر',title:'سر أبوك بـ70 ألف',mood:1,lines:[
- 'أبوك طلب منك تحوّل *سبعين *ألف… لاسم غريب.',
- 'وقال لك: لا تعلّم *أحد.',
- 'بعد ثلاثة أيام… *مات.',
- 'في العزا… إخوانك فتحوا حسابه.',
- 'وقالوا قدام الكل: أنت *أكلتها.',
- 'رحت تدوّر الاسم الغريب… وفتحت لك *حرمة.',
- 'زوجة أبوك *الثانية… ومعها ولد.',
- 'لو تكلمت… تنكسر *أمك اليوم.',
- 'ولو سكت… تعيش *حرامي قدام إخوانك.',
- 'وش بتسوي؟','A: تكشف سر أبوك.','B: تتحمل التهمة.','اكتب حرفك في التعليقات…'
+ 'رسالة من رقم غريب… سر أبوك *عندي.',
+ '*سبعين *ألف… أو أمك تعرف *بكرة.',
+ 'فتحت حساب أبوك… ولقيت حوالات من *عشرين *سنة…',
+ 'لعائلة *ثانية… ما تعرف عنها شي.',
+ 'أبوك يقول دايماً: ما عندي إلا *أنتم.',
+ 'لو دفعت… بيطلب غيرها بعد *شهر.',
+ 'ولو ما دفعت… أمك تعرف من *غريب.',
+ 'وش بتسوي؟','A: تدفع وتسكت.','B: تواجه أبوك بنفسك.','اكتب حرفك في التعليقات…'
  ],scenes:[
- {l:0,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.1,540,1080,1.22,540,1100],ac:[['dad',740,[[0,'pointL',{face:'worried',look:-1}]],{}],['me',340,[[0,'phone',{face:'neutral',look:.8}],[w(4),'phone',{face:'shock',look:1}]],{hold:'phone'}]],num:{to:70000,from:52000,t:-.3,y:520,d:1.2,lab:'حوّلها لاسم ما تعرفه'},sfx:[['cash',.9,.4]]})},
- {l:1,s:(w,d)=>({set:'home',cam:[1.35,640,1130,1.6,700,1090],so:{nosofa:1},ac:[['dad',740,[[0,{...P.stand,aL1:-30,aL2:-172},{face:'worried',look:-1}]]],['me',400,[[0,'stand',{face:'worried',look:1}]]]],say:[[.35,'لا تعلّم أحد',690,850,30,C.red]]})},
- {l:2,s:(w,d)=>({set:'hosp',so:{flat:1},tag:'بعد 3 أيام',bg:(x,lt)=>lying(x,'dad',700,GY,lt),ac:[['me',300,[[0,'stand',{face:'worried',look:1}],[w(3),'facepalm',{face:'sad',tear:1}]]]],boom:w(3),sfx:[['drone',w(3),.35]]})},
- {l:3,s:(w,d)=>({set:'majlis',tag:'يوم العزا',ac:[['guy',150,[[0,'sad',{face:'sad'}]],{s:.8}],['guy',930,[[0,'sad',{face:'sad'}]],{s:.8}],['bro',420,[[0,'phone',{face:'neutral',look:.6}],[w(3),'phone',{face:'angry'}]],{hold:'phone'}],['cousin',680,[[0,'think',{face:'neutral',look:-1}],[w(3),'shock',{face:'shock',look:-1}]]]]})},
- {l:4,s:(w,d)=>({set:'majlis',ac:[['guy',120,[[0,'stand',{face:'shock',look:1}]],{s:.8}],['guy',970,[[0,'stand',{face:'shock',look:-1}]],{s:.8}],['bro',310,[[0,'point',{face:'angry',look:1}]]],['cousin',860,[[0,'pointL',{face:'angry',look:-1}]],{s:1.05}],['me',590,[[0,'stand',{face:'worried'}],[w(4),'shock',{face:'shock',sweat:true}]]]],say:[[w(3),'أنت أكلتها!',330,820,20,C.red]],st:[[w(4)+.15,'70,000؟',C.red,560]],shake:w(4)})},
- {l:5,s:(w,d)=>({set:'corr',so:{open:clamp((0)),dx:760},bg:(x,lt)=>{const k=easeIO(prog(lt,w(5),.5));door(x,760,GY,{num:'12',w:320,open:k})},ac:[['wife',780,[[0,'stand',{face:'worried',look:-1}]],{t:w(5)+.2,s:1.05}],['me',[[0,120],[1.2,430]],[[0,'stand',{look:1}],[1.3,{...P.holdOut,aR1:100,aR2:120},{look:1}],[w(5)+.3,'shock',{face:'shock',look:1}]],{}]],sfx:[['knock',w(3),.6]]})},
- {l:6,s:(w,d)=>({set:'corr',so:{open:1,light:1},cam:[1.15,600,1120,1.4,720,1150],ac:[['wife',740,[[0,'sad',{face:'sad',look:-1}]],{s:1.05}],['kid',910,[[0,'stand',{face:'worried',look:-1}]],{s:.62,t:w(3)}],['me',330,[[0,'stand',{face:'shock',look:1}]]]],lbl:[[w(2),'الزوجة الثانية',560,C.red,C.paper,84]],boom:w(2)})},
- {l:7,s:(w,d)=>({set:'home',prev:'A',ac:[['me',320,[[0,{...P.holdOut},{face:'worried',look:1}]]],['mom',740,[[0,'stand',{face:'neutral',look:-1}],[w(2),'facepalm',{face:'sad',tear:1}]]]]})},
- {l:8,s:(w,d)=>({set:'majlis',prev:'B',ac:[['bro',180,[[0,'point',{face:'angry',look:1}]],{s:.95}],['cousin',900,[[0,'pointL',{face:'angry',look:-1}]],{s:.95}],['me',540,[[0,'sad',{face:'zip'}]]]],st:[[w(4),'حرامي',C.red,620,-.1]]})}
- ],vote:{a:'تكشف سر أبوك',b:'تتحمل التهمة',A:[['me',340,[[0,'point',{face:'worried',look:1}]]],['mom',740,[[0,'shock',{face:'shock'}]]]],B:[['bro',250,[[0,'point',{face:'angry',look:1}]]],['me',600,[[0,'sad',{face:'zip'}]]]]},cover:{s:0,t:1.6,title:['سر أبوك','بـ 70 ألف'],a:'أكشفه',b:'أتحمّل'}};
+ {l:0,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.08,540,1040,1.18,480,1080],ac:[['me',330,[[0,'phone',{face:'shock',look:1,sweat:true}],[w(4),'shock',{face:'shock',look:1,sweat:true}]],{hold:'phone',s:1.3}]],ov:(x,lt)=>{x.save();x.translate(760,960);x.rotate(.05+(lt<.6?Math.sin(lt*55)*.02:0));x.scale(.62,.62);x.translate(-540,-900);phoneBig(x,lt+1,{rot:0,head:'رقم غريب',col:C.red,msgs:[[-1,'سر أبوك عندي',1,'#7a1f1f'],[w(4)+1,'ادفع… أو أفضحه',1,'#7a1f1f']]});x.restore()},lbl:[[-.3,'سر أبوك عندي!',470,C.red,C.paper,104]],sfx:[['notif',.02,.6]],boom:w(4)})},
+ {l:1,s:(w,d)=>({set:'home',so:{nosofa:1},ac:[['me',320,[[0,'phone',{face:'worried',look:.6,sweat:true}],[w(3),'phone',{face:'shock',look:1}]],{hold:'phone'}],['mom',770,[[0,'stand',{face:'happy',look:-1}]],{t:w(3)-.1}]],num:{to:70000,from:20000,t:-.1,y:520,d:.9,lab:'ريال… أو أمك تعرف'},st:[[w(5),'بكرة!',C.red,850,-.09,560,120]],shake:w(5)})},
+ {l:2,s:(w,d)=>({set:'dark',doc:{title:'كشف حساب أبوك',col:C.b,cy:900,h:860,rows:[['حوالة 2006      2,000',C.ink,56,.1],['حوالة 2011      3,000',C.ink,56,.5],['حوالة 2018      4,000',C.ink,56,.9],['حوالة 2026      5,000',C.ink,56,1.3],'-',['كل شهر… لنفس الاسم',C.red,60,w(5)-.15]]},st:[[w(6),'20 سنة!',C.red,1400,-.08]],sfx:[['tick',.1,.5],['tick',.5,.5],['tick',.9,.5],['tick',1.3,.5]]})},
+ {l:3,s:(w,d)=>({set:'corr',so:{open:1,light:1},cam:[1.1,600,1120,1.32,700,1150],ac:[['dad',640,[[0,'stand',{face:'happy',squint:true,look:1}]]],['wife',830,[[0,'stand',{face:'happy',look:-1}]],{s:1.05}],['kid',985,[[0,'celebrate',{face:'happy',look:-1}]],{s:.62}],['me',250,[[0,'stand',{face:'shock',look:1}],[w(2),'facepalm',{face:'sad'}]],{}]],lbl:[[w(1),'عائلة ثانية',540,C.red,C.paper,96]],boom:w(1)})},
+ {l:4,s:(w,d)=>({set:'home',cam:[1.06,540,1080,1.16,540,1100],so:{nosofa:1},ac:[['mom',850,[[0,'stand',{face:'happy',look:-1}]]],['dad',560,[[0,'stand',{face:'happy',look:1}],[w(3),'handsUp',{face:'happy',squint:true}]]],['me',240,[[0,'stand',{face:'worried',look:1}],[w(5),'armsCross',{face:'angry',look:1}]]]],say:[[w(3)-.05,'ما عندي إلا أنتم',560,780,20]]})},
+ {l:5,s:(w,d)=>({set:'night',prev:'A',so:{lx:540},ac:[['me',300,[[0,'holdOut',{face:'sad',look:1}],[w(2),'shock',{face:'shock',look:1}]],{}],['guy2',780,[[0,'stand',{face:'sly',look:-1}],[w(2),{...P.stand,aL1:-95,aL2:-110},{face:'sly',look:-1}]],{hold:'cash:L',name:'رقم غريب',nameC:C.red}]],st:[[w(3),'70,000 ثانية!',C.red,560,-.07]],sfx:[['cash',.3,.4]]})},
+ {l:6,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.02,540,1040,1.14,590,1060],ac:[['mom',720,[[0,'phone',{face:'neutral'}],[w(4),'phone',{face:'shock'}],[w(5)+.25,'facepalm',{face:'sad',tear:1}]],{hold:'phone'}],['me',290,[[0,'stand',{face:'worried',look:1}],[w(4),'shock',{face:'shock',look:1}]]]],say:[[w(3),'رقم غريب: زوجك متزوج',600,720,60,C.paper,'#7a1f1f']],sfx:[['notif',w(3)-.05,.6]],boom:w(6)})}
+ ],vote:{a:'تدفع وتسكت',b:'تواجه أبوك',A:[['me',330,[[0,'holdOut',{face:'zip',look:1}]],{hold:'cash'}],['guy2',740,[[0,'armsCross',{face:'sly',look:-1}]]]],B:[['me',330,[[0,'point',{face:'angry',look:1}]]],['dad',740,[[0,'shock',{face:'shock',sweat:true,look:-1}]]]]},cover:{s:0,t:1.2,title:['سر أبوك عندي!','ادفع 70 ألف'],a:'أدفع وأسكت',b:'أواجه أبوي'}};
 
 EPS[3]={date:'الثلاثاء 29 ديسمبر',title:'ورثك… ريال واحد',mood:0,lines:[
- 'أخوك ورث البيت… وأنت ورثت *ريال *واحد.',
- 'ضحك وقال: هذا *قدرك عند أبوي.',
- 'قلبت الريال… ولقيت عليه رقم *صندوق.',
- 'رحت البنك… وفتحته.',
- 'فيه *ثلاثة *ملايين… وورقة من أبوك.',
- 'لا تقول لأخوك… إلا إذا سأل عن *حالك.',
- 'مر شهر… واتصل *أخوك.',
- 'ما سأل عنك… قال: البيت بينباع، وأبي *سلفة.',
- 'لو قلت له… يطالب بنصها.',
- 'ولو سكت… يخسر بيت أبوك.',
- 'وش بتسوي؟','A: تقول له.','B: تسكت.','اكتب حرفك في التعليقات…'
+ 'عمك مات… وورثك *ريال *واحد بس.',
+ 'ريال؟ وهو اللي عنده *ثلاثة *ملايين.',
+ 'بس بآخر الوصية… فيه سطر *صغير.',
+ 'الريال هذا… مفتاح *الخزنة.',
+ 'ولد عمك شاف الوصية *قبلك.',
+ 'والحين واقف عند بابك… يعرض عليك *مية *ألف… عشان تبيع له *الريال.',
+ 'لو بعت… أخذت مية ألف *ومشيت.',
+ 'ولو فتحت الخزنة… يمكن ما فيها *شي.',
+ 'وش بتسوي؟','A: تبيع الريال.','B: تفتح الخزنة بنفسك.','اكتب حرفك في التعليقات…'
  ],scenes:[
- {l:0,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.1,540,1060,1.18,540,1080],ac:[['bro',760,[[0,{...P.celebrate},{face:'happy',look:-1}]],{hold:'key'}],['me',310,[[0,'holdLook',{face:'sad'}],[w(6),'holdLook',{face:'shock'}]],{}]],fg:(x,lt)=>riyal(x,310,1270,.8,lt),lbl:[[-.3,'ورثك: 1 ريال',480,C.gold,C.ink,110]]})},
- {l:1,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.2,560,1120,1.3,600,1120],ac:[['bro',760,[[0,'pointL',{face:'happy',squint:true,look:-1}]],{}],['me',310,[[0,'sad',{face:'angry',look:1}]]]],say:[[w(2),'هذا قدرك عند أبوي',620,830,60,C.red]]})},
- {l:2,s:(w,d)=>({set:'none',ov:(x,lt)=>{const k=easeIO(prog(lt,.25,.5));x.save();x.translate(540,860);x.scale(Math.max(.02,Math.abs(Math.cos(k*Math.PI))),1);riyal(x,0,0,5.4,lt,k>.5&&lt>w(3)?'صندوق 214':null);x.restore()},boom:w(5)})},
- {l:3,s:(w,d)=>({set:'bank',ac:[['me',[[0,60],[.8,330]],[[0,'stand',{look:1}],[.9,'holdOut',{face:'worried',look:1}]],{hold:'key'}]],fg:(x,lt)=>safeBox(x,770,1270,.95,lt>w(2)?.6*easeIO(prog(lt,w(2),.4)):0),sfx:[['bonk',w(2),.4]]})},
- {l:4,s:(w,d)=>({set:'none',bg:(x,lt)=>safeBox(x,540,1240,1.35,.7),num:{to:3000000,from:0,t:.05,y:520,d:1,lab:'ريال',size:190},rain:.4,sfx:[['cash',.8,.6]]})},
- {l:5,s:(w,d)=>({set:'none',doc:{title:'وصية أبوك',col:C.gold,cy:840,h:760,rows:[['يا ولدي…',C.ink,60,.2],['لا تقول لأخوك',C.ink,74,.35],['إلا إذا سأل عن حالك',C.red,74,w(4)],'-',['أبوك',C.muted,50,w(5)]]}})},
- {l:6,s:(w,d)=>({set:'home',tag:'بعد شهر',ac:[['me',540,[[0,'stand',{}],[w(2),'phone',{face:'worried',look:.6}]],{hold:'phone'}]],sfx:[['notif',w(2),.6]]})},
- {l:7,s:(w,d)=>({set:'dark',bg:(x)=>{x.fillStyle='#1d2433';x.fillRect(-100,0,1280,950);x.fillStyle=C.a;x.fillRect(-100,948,1280,8)},ac:[['bro',540,[[0,'phone',{face:'neutral'}],[w(4),'phone',{face:'worried',sweat:true}]],{gy:900,s:1.05,hold:'phone',name:'أخوك',nameDy:120}],['me',540,[[0,'phone',{face:'neutral'}],[w(3),'phone',{face:'sad'}]],{gy:1530,s:1.05,hold:'phone'}]],say:[[w(6),'أبي سلفة',820,560,-60,C.red]],lbl:[[w(2)+.1,'ما سأل عن حالك',1040,C.red,C.paper,58]]})},
- {l:8,s:(w,d)=>({set:'home',prev:'A',so:{nosofa:1},ac:[['me',320,[[0,'holdOut',{face:'worried',look:1}]],{hold:'paper'}],['bro',750,[[0,'shock',{face:'shock',look:-1}],[w(3),'pointL',{face:'angry',look:-1}]]]],lbl:[[w(4),'1,500,000 لي!',600,C.red,C.paper,80]]})},
- {l:9,s:(w,d)=>({set:'night',so:{lx:200},prev:'B',bg:(x,lt)=>{x.fillStyle='#6b4a30';x.fillRect(520,900,440,600);x.fillStyle='#8a3b30';x.beginPath();x.moveTo(480,900);x.lineTo(740,740);x.lineTo(1000,900);x.fill();x.fillStyle='#3a2414';x.fillRect(680,1230,120,270);x.fillStyle='#ffd58a';x.fillRect(570,1000,90,100);x.fillRect(820,1000,90,100)},ac:[['bro',330,[[0,'sad',{face:'sad',look:1,tear:1}]],{hold:'box'}]],st:[[w(2),'للبيع',C.red,1080,-.12,740,100]]})}
- ],vote:{a:'تقول له',b:'تسكت',A:[['me',330,[[0,'holdOut',{face:'happy',squint:true}]],{hold:'cash'}],['bro',740,[[0,'celebrate',{face:'happy'}]]]],B:[['me',330,[[0,'sly',{face:'zip',look:1}]]],['bro',740,[[0,'sad',{face:'sad'}]],{hold:'box'}]]},cover:{s:0,t:1.6,title:['أخوك ورث البيت','وأنت… ريال!'],a:'أقول له',b:'أسكت'}};
+ {l:0,s:(w,d)=>({set:'majlis',cam:[1.1,520,1060,1.2,480,1080],bg:(x,lt)=>unclePic(x,850,735,lt),ac:[['me',330,[[0,'holdLook',{face:'sad'}],[w(3),'holdLook',{face:'shock'}]],{s:1.3}],['lawyer',800,[[0,{...P.stand,aL1:-95,aL2:-110},{face:'neutral',look:-1}]],{hold:'paper:L',s:1.05}]],fg:(x,lt)=>riyal(x,330,1230,1.5,lt),lbl:[[-.3,'ورثك: 1 ريال',470,C.gold,C.ink,110]]})},
+ {l:1,s:(w,d)=>({set:'bank',bg:(x)=>{safeBox(x,760,1270,.95,.7)},ac:[['old',340,[[0,'armsCross',{face:'happy',squint:true,look:1}]],{name:'عمك',s:1.2}]],num:{to:3000000,from:0,t:w(3)-.2,y:520,d:.9,lab:'ريال',size:190},rain:w(4)})},
+ {l:2,s:(w,d)=>({set:'none',doc:{title:'وصية عمك',col:C.gold,cy:900,h:860,rows:[['البيت… لأولادي',C.ink,60,.05],['المحلات… لأولادي',C.ink,60,.05],['ولد أخوي… ريال واحد',C.ink,60,.05],'-'],body:(x,lt)=>{tx(x,'الريال هذا يفتح الخزنة',0,250,40,'#555',{w:800});const k=prog(lt,w(4),.45);if(k>0){x.save();x.strokeStyle=C.red;x.lineWidth=12;x.lineCap='round';x.beginPath();x.ellipse(0,250,280,66,-.03,-Math.PI/2,-Math.PI/2+Math.PI*2*k);x.stroke();x.restore()}}},boom:w(4)})},
+ {l:3,s:(w,d)=>({set:'bank',bg:(x)=>safeBox(x,540,1240,1.15,0),ov:(x,lt)=>{const k=easeIO(prog(lt,.15,.45));x.save();x.translate(540,680);x.rotate(-.05);x.scale(Math.max(.02,Math.abs(Math.cos(k*Math.PI))),1);riyal(x,0,0,4.6,lt,k>.5?'خزنة 214':null);x.restore();if(lt>w(2))popIn(x,lt,w(2),null,()=>key(x,540,960,1.5,-.35),{cy:960})},boom:w(3)})},
+ {l:4,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.2,560,1120,1.45,560,1080],ac:[['cousin',560,[[0,'think',{face:'neutral'}],[w(3),'sly',{face:'sly',look:-.6}]],{hold:'paper',s:1.3,name:'ولد عمك',nameC:C.red}]],tint:C.red,sfx:[['tick',.4,.4],['tick',.9,.4]]})},
+ {l:5,s:(w,d)=>({set:'corr',so:{light:1,dx:760},ac:[['cousin',[[0,60],[.9,480]],[[0,'stand',{look:1}],[1,{...P.holdOut,aR1:100,aR2:120},{face:'sly',look:1}]],{}]],sfx:[['knock',w(3)-.1,.7]]})},
+ {l:5,w:4,s:(w,d)=>({set:'home',so:{nosofa:1},ac:[['cousin',770,[[0,{...P.stand,aL1:-95,aL2:-110},{face:'sly',look:-1}]],{hold:'cash:L'}],['me',310,[[0,'holdLook',{face:'neutral'}],[w(6),'shock',{face:'shock',look:1}],[w(9),'holdLook',{face:'worried',look:1}]]]],fg:(x,lt)=>{if(lt<w(6)||lt>w(9)+.2)riyal(x,310,1270,1,lt)},num:{to:100000,from:10000,t:w(6)-.5,y:500,d:.7,lab:'مقابل ريال واحد',size:200},say:[[w(9),'بعني الريال!',760,840,30,C.red]],sfx:[['cash',w(6),.5]]})},
+ {l:6,s:(w,d)=>({set:'night',prev:'A',so:{lx:540},ac:[['me',[[0,560],[d,200]],[[0,'stand',{face:'happy',look:-1}]],{hold:'bag',keepArms:0}],['cousin',850,[[0,'sly',{face:'sly',look:-1}],[w(5),'celebrate',{face:'happy',squint:true}]],{hold:'key'}]],st:[[w(3),'100,000',C.green,580]]})},
+ {l:7,s:(w,d)=>({set:'bank',prev:'B',ac:[['me',260,[[0,'holdOut',{face:'worried',look:1}],[w(3),'shock',{face:'shock',look:1,sweat:true}]],{hold:'key'}]],fg:(x,lt)=>{const o=.6*easeIO(prog(lt,w(1),.5));safeBox(x,740,1240,1.05,o);if(o>.02){x.fillStyle='#0b0c10';x.fillRect(740-205*1.05,1240-185*1.05,410*1.05,370*1.05);if(lt>w(3))popIn(x,lt,w(3),null,()=>tx(x,'؟',740,1240,260,C.gold),{cx:740,cy:1240})}},beat:1})}
+ ],vote:{a:'تبيع الريال',b:'تفتح الخزنة',A:[['me',330,[[0,'celebrate',{face:'happy'}]],{hold:'cash'}],['cousin',740,[[0,'sly',{face:'sly',look:-1}]],{hold:'key'}]],B:[['me',330,[[0,'holdOut',{face:'worried',look:1}]],{hold:'key'}]],fB:{fg:(c,t,gy)=>safeBox(c,740,gy-140,.6,0)}},cover:{s:0,t:1.6,title:['عمك ورّثك','ريال واحد بس!'],a:'أبيعه بـ100 ألف',b:'أفتح الخزنة'}};
+function unclePic(x,cx,cy,lt){x.save();x.fillStyle='#8a6238';x.fillRect(cx-130,cy-160,260,320);x.fillStyle='#d9cdb4';x.fillRect(cx-108,cy-138,216,276);x.beginPath();x.rect(cx-108,cy-138,216,276);x.clip();act(x,['old',cx,[[0,'stand',{face:'happy'}]],{s:.95,gy:cy+340}],lt);x.fillStyle='#111';x.save();x.translate(cx+80,cy+112);x.rotate(-.78);x.fillRect(-120,-14,240,28);x.restore();x.restore()}
 function riyal(x,cx,cy,s,t,txt){x.save();x.translate(cx,cy);x.scale(s,s);x.fillStyle='#d8c08a';x.strokeStyle='#7a5d2a';x.lineWidth=2;x.beginPath();x.roundRect(-70,-36,140,72,5);x.fill();x.stroke();x.strokeRect(-62,-28,124,56);if(txt){tx(x,txt,0,3,22,C.red)}else{x.beginPath();x.arc(-36,0,17,0,7);x.stroke();tx(x,'1',28,-2,40,'#5a4318');tx(x,'ريال',28,21,11,'#5a4318')}x.restore()}
 
 EPS[4]={date:'الأربعاء 30 ديسمبر',title:'يا أنا يا أبوك بعرسك',mood:2,lines:[
