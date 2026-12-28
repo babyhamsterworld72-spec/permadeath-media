@@ -69,22 +69,26 @@ t=open('pub.html').read().replace('__CSS__',css).replace('__TM__',J(TM)).replace
 open('out/pub/data.json','w').write(json.dumps(out,ensure_ascii=False,separators=(',',':')))
 open('out/voice/index.html','w').write(open('voice.html').read().replace('__CSS__',css).replace('__DATA__',J(V)).replace('__TOT__',f'{tot:,}'))
 
-# ready.html: only the voiced episodes (vo/NN.json + files m/NN.mp4, m/NN_ig.mp4), as their own page
-R3=[x for x in out if x['n'] in (1,2,3)]
-q=open('pub.html').read().replace('__CSS__',css).replace('__TM__',J(TM)).replace('__NEG__',J(NEG))
-def sub(a,b,k=1):
-    global q
-    assert q.count(a)>=1,a
-    q=q.replace(a,b)
-sub('<title>قرارك: 30 فيديو مع تغليف النشر','<title>قرارك: أول 3 فيديوهات جاهزة للنشر')
-sub('ثلاثون فيديو قصير لقناة قرارك مع','أول ثلاثة فيديوهات بالصوت لقناة قرارك مع')
-sub('30 فيديو مع التغليف الكامل للنشر','أول 3 فيديوهات بالصوت، جاهزة للنشر')
-sub('الفيديوهات 1 و2 و3 بالصوت، والباقي بدون تعليق صوتي للحين. غيّر التاريخ لما يجهز الصوت وكل المواعيد تتحرك معه.','لو تأخر النشر غيّر التاريخ، وكل المواعيد تتحرك معه.')
-sub('من 30`',"من ${D.length}`");sub('done/30*100','done/D.length*100')
-sub('p30','r3')
-sub('src="m/v${x.file}.mp4"','src="m/${x.file}.mp4"')
-sub('<button class="btn pri" data-dl="m/v${x.file}.mp4" data-fn="qararak_${x.file}.mp4">تحميل الفيديو</button>','<button class="btn pri" data-dl="m/${x.file}.mp4" data-fn="qararak_${x.file}.mp4">فيديو يوتيوب وتيك توك وفيسبوك</button><button class="btn pri" data-dl="m/${x.file}_ig.mp4" data-fn="qararak_${x.file}_instagram.mp4">فيديو إنستا</button>')
-sub('لو ما اشتغل التحميل على جوالك، نفس الفيديو بأعلى جودة مرسل ملف في المحادثة.','نسخة إنستا يبدأ أول جزء من الثانية فيها بالغلاف، عشان يطلع هو الغلاف. لو ما اشتغل التحميل على جوالك، نفس الملفات مرسلة في المحادثة.')
-i=q.index('<li>الكلمات المفتاحية العامة');q=q[:i]+'<li>الكلمات المفتاحية العامة من بحث vidIQ يوم 27 ديسمبر. العناوين والوصف كتبها Claude، وقيّمنا عنوان الأول في vidIQ: 78 من 100. عنوان الثاني والثالث ما تقيّموا.'+q[q.index('</li>',i):]
-os.makedirs('out/ready',exist_ok=True);open('out/ready/index.html','w').write(q)
-open('out/ready/data.json','w').write(json.dumps(R3,ensure_ascii=False,separators=(',',':')))
+# ready pages: only voiced episodes (files m/NN.mp4 + m/NN_ig.mp4), each set as its own page: out/<dir>
+def ready(dir,key,ns,title,meta,head,score):
+    q=open('pub.html').read().replace('__CSS__',css).replace('__TM__',J(TM)).replace('__NEG__',J(NEG))
+    def sub(a,b):
+        nonlocal q
+        assert q.count(a)>=1,a
+        q=q.replace(a,b)
+    sub('<title>قرارك: 30 فيديو مع تغليف النشر',f'<title>{title}')
+    sub('ثلاثون فيديو قصير لقناة قرارك مع',f'{meta} لقناة قرارك مع')
+    sub('30 فيديو مع التغليف الكامل للنشر',head)
+    sub(NOTE,'لو تأخر النشر غيّر تاريخ أول فيديو في الخطة، وكل المواعيد تتحرك معه.')
+    sub('من 30`',"من ${D.length}`");sub('done/30*100','done/D.length*100')
+    sub("'p30ep',1)",f"'p30ep',{ns[0]})");sub(')ep=1;',f')ep={ns[0]};')
+    sub('p30',key)
+    sub('src="m/v${x.file}.mp4"','src="m/${x.file}.mp4"')
+    sub('<button class="btn pri" data-dl="m/v${x.file}.mp4" data-fn="qararak_${x.file}.mp4">تحميل الفيديو</button>','<button class="btn pri" data-dl="m/${x.file}.mp4" data-fn="qararak_${x.file}.mp4">فيديو يوتيوب وتيك توك وفيسبوك</button><button class="btn pri" data-dl="m/${x.file}_ig.mp4" data-fn="qararak_${x.file}_instagram.mp4">فيديو إنستا</button>')
+    sub('لو ما اشتغل التحميل على جوالك، نفس الفيديو بأعلى جودة مرسل ملف في المحادثة.','نسخة إنستا يبدأ أول جزء من الثانية فيها بالغلاف، عشان يطلع هو الغلاف. لو ما اشتغل التحميل على جوالك، نفس الملفات مرسلة في المحادثة.')
+    i=q.index('<li>الكلمات المفتاحية العامة');q=q[:i]+'<li>الكلمات المفتاحية العامة من بحث vidIQ يوم 27 ديسمبر. العناوين والوصف كتبها Claude، '+score+q[q.index('</li>',i):]
+    os.makedirs(f'out/{dir}',exist_ok=True);open(f'out/{dir}/index.html','w').write(q)
+    open(f'out/{dir}/data.json','w').write(json.dumps([x for x in out if x['n'] in ns],ensure_ascii=False,separators=(',',':')))
+NOTE=re.search(r'<p class="note">(الفيديوهات .*?)</p>',open('pub.html').read())[1]
+ready('ready','r3',[1,2,3],'قرارك: أول 3 فيديوهات جاهزة للنشر','أول ثلاثة فيديوهات بالصوت','أول 3 فيديوهات بالصوت، جاهزة للنشر','وقيّمنا عنوان الأول في vidIQ: 78 من 100. عنوان الثاني والثالث ما تقيّموا.')
+ready('ready2','r15',list(range(4,16)),'قرارك: الفيديوهات 4 إلى 15 جاهزة للنشر','الفيديوهات من 4 إلى 15 بالصوت','الفيديوهات 4 إلى 15 بالصوت، جاهزة للنشر','والعناوين ما تقيّمت في vidIQ.')
