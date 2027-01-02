@@ -42,28 +42,26 @@ EPS[9]={date:'الاثنين 4 يناير',title:'زميلك سرق مشروعك
  {l:7,s:(w,d)=>({set:'office',prev:'B',ac:[['guy2',[[0,300],[d,40]],[[0,'carry',{face:'sad'}]],{hold:'box:2',s:1}],['worker',[[0,560],[d,280]],[[0,'carry',{face:'sad'}]],{hold:'box:2',s:1}],['man',[[0,820],[d,520]],[[0,'carry',{face:'sad'}]],{hold:'box:2',s:1}]]})}
  ],vote:{a:'تنبّهه',b:'تخليه يطيح',A:[['me',330,[[0,'holdOut',{face:'worried',look:1}]],{hold:'paper'}],['cousin',740,[[0,'shock',{face:'shock'}]]]],B:[['me',330,[[0,'armsCross',{face:'sly',look:1}]]],['cousin',740,[[0,'sad',{face:'sad'}]],{hold:'box'}]]},cover:{s:0,t:1.5,title:['سرق مشروعك','وفيه غلطة بمليونين'],a:'أنبّهه',b:'يطيح'}};
 
-EPS[10]={date:'الثلاثاء 5 يناير',title:'مديرك يهينك… وأنت المالك',mood:3,lines:[
- 'مديرك صرخ عليك… يا *فاشل!',
- 'وما يدري… إنك *مالك الشركة.',
- 'اشتريتها أمس… بـ *خمسين مليون.',
- 'فتحت ملفه… عشان *تفصله.',
- 'ولقيت تحويل كل شهر… *ألفين ريال.',
- 'لعامل النظافة… *إيجار بيته.',
- 'من راتبه هو… وما قال *لأحد.',
+EPS[10]={date:'الأحد 3 يناير',title:'مديري أهانني… وأنا المالك',mood:3,lines:[
+ 'مديري صرخ علي قدام الكل… يا *فاشل!',
+ 'وما يدري… إني شريت الشركة أمس بـ *خمسين *مليون.',
+ 'اليوم فتحت ملفه… عشان *أفصله.',
+ 'ولقيت تحويل كل شهر… *ألفين *ريال.',
+ 'إيجار بيت عامل النظافة… من راتبه *هو.',
+ 'وما قال *لأحد.',
  'لو فصلته… العامل يطلع *للشارع.',
- 'ولو تركته… بيهين غيرك *بكرة.',
- 'وش بتسوي؟','A: تفصله.','B: تعطيه فرصة.','اكتب حرفك في التعليقات…'
- ],scenes:[
- {l:0,s:(w,d)=>({set:'office',cam:[1.12,540,1090,1.25,540,1090],ac:[['boss',750,[[0,'pointL',{face:'angry',look:-1}],[.5,'handsUp',{face:'angry',look:-1}],[.9,'pointL',{face:'angry',look:-1}]]],['me',320,[[0,'stand',{face:'worried',look:1}],[w(4),'sad',{face:'sad'}]]]],lbl:[[-.3,'يا فاشل!',470,C.red,C.paper,140]],shake:w(4)})},
- {l:1,s:(w,d)=>({set:'dark',id:{who:'me',face:'sly',name:'فهد',l1:'المالك',l2:'شركة النخبة',title:'سجل الشركة',col:C.gold,rv:w(3)}})},
- {l:2,s:(w,d)=>({set:'tower',fb:1,tag:'أمس',ac:[['me',340,[[0,'holdOut',{face:'happy',look:1}]],{hold:'card'}],['lawyer',760,[[0,{...P.stand,aL1:-80,aL2:-92},{face:'happy',look:-1}]],{hold:'paper:L'}]],num:{to:50000000,from:0,t:.1,y:560,d:1,size:170,lab:'ريال'}})},
- {l:3,s:(w,d)=>({set:'dark',doc:{title:'ملف المدير',col:C.red,tc:C.paper,cy:850,h:800,rows:[['12 شكوى من الموظفين',C.ink,56,.15],['صراخ يومي',C.ink,56,.35],['خصومات بدون سبب',C.ink,56,.55]]},st:[[w(3),'فصل؟',C.red,1140,-.1]]})},
- {l:4,s:(w,d)=>({set:'dark',list:{y:560,h:140,step:.25,items:[['تحويل أكتوبر','2,000',C.b],['تحويل نوفمبر','2,000',C.b],['تحويل ديسمبر','2,000',C.b]]},ac:[['me',540,[[0,'think',{face:'worried'}]],{gy:1540,s:.95}]]})},
- {l:5,s:(w,d)=>({set:'home',fb:1,so:{nosofa:1},ac:[['worker',330,[[0,'stand',{face:'happy',look:1,tear:1}]],{name:'عامل النظافة'}],['kid',520,[[0,'celebrate',{face:'happy'}]],{s:.62}],['boss',790,[[0,{...P.stand,aL1:-80,aL2:-92},{face:'happy',look:-1}]],{hold:'cash:L'}]],boom:w(2)})},
- {l:6,s:(w,d)=>({set:'office',cam:[1.35,740,1120,1.55,760,1080],ac:[['boss',760,[[0,'sad',{face:'sad'}],[w(3),{...P.stand,aL1:-30,aL2:-172},{face:'worried'}]]]]})},
- {l:7,s:(w,d)=>({set:'night',prev:'A',ac:[['worker',470,[[0,'sad',{face:'sad',look:1,tear:1}]],{hold:'bag'}],['kid',680,[[0,'sad',{face:'sad',look:-1}]],{s:.62}]]})},
- {l:8,s:(w,d)=>({set:'office',prev:'B',ac:[['boss',750,[[0,'pointL',{face:'angry',look:-1}]]],['guy2',320,[[0,'sad',{face:'sad'}]]]],say:[[w(2),'يا فاشل!',720,820,20,C.red]]})}
- ],vote:{a:'تفصله',b:'تعطيه فرصة',A:[['me',330,[[0,'point',{face:'angry',look:1}]]],['boss',740,[[0,'sad',{face:'sad'}]],{hold:'box'}]],B:[['me',400,[[0,'holdOut',{face:'happy',squint:true}]]],['boss',690,[[0,{...P.stand,aL1:-80,aL2:-90},{face:'shock'}]]]]},cover:{s:0,t:1.1,title:['يهينك… وما يدري','إنك مالك الشركة'],a:'أفصله',b:'فرصة'}};
+ 'ولو تركته… بيهين غيري *بكرة.',
+ 'لو كنت مكاني… وش بتسوي؟','A: تفصله.','B: تعطيه فرصة.','اكتب حرفك في التعليقات…'
+],scenes:[
+{l:0,s:(w,d)=>({set:'office',cam:[2.05,700,1075,1.45,600,1090,w(5)-.15,.45],ac:[['guy',120,[[0,'stand',{face:'shock',look:1}]],{s:.8}],['guy2',960,[[0,'stand',{face:'shock',look:-1}]],{s:.8}],['me',350,[[0,'stand',{face:'worried',look:1}],[w(5),'sad',{face:'sad'}]]],['boss',700,[[0,'pointL',{face:'angry',look:-1}],[w(5),'handsUp',{face:'angry',look:-1}],[w(5)+.6,'pointL',{face:'angry',look:-1}]]]],lbl:[[-.3,'يا فاشل!',470,C.red,C.paper,150]],shake:w(5)})},
+{l:1,s:(w,d)=>({set:'tower',cam:[1.15,540,1080,1.27,530,1050],ac:[['me',360,[[0,'stand',{face:'sly',look:1}],[w(6),'celebrate',{face:'money'}]]],['lawyer',760,[[0,{...P.stand,aL1:-80,aL2:-92},{face:'happy',look:-1}]],{hold:'paper:L'}]],num:{to:50000000,from:20000000,t:.15,y:480,d:1.1,size:175,lab:'ثمن الشركة… وأنا المالك'},rain:w(6)})},
+{l:2,s:(w,d)=>({set:'office',cam:[1.2,540,1100,1.4,540,1100],ac:[['me',360,[[0,'holdOut',{face:'angry',look:1}]],{hold:'paper'}],['boss',740,[[0,'stand',{face:'neutral',look:-1}],[w(4),'sad',{face:'shock',look:-1}]]]],st:[[w(4),'فصل؟',C.red,560,-.08]]})},
+{l:3,s:(w,d)=>({set:'home',so:{nosofa:1},cam:[1.35,540,1130,1.5,540,1130],ac:[['me',540,[[0,'phone',{face:'worried'}],[w(4),'phone',{face:'shock'}]],{hold:'phone',s:1.15}]],num:{to:2000,from:0,t:.2,y:520,d:.9,size:210,lab:'تحويل… كل شهر',col:C.b}})},
+{l:4,s:(w,d)=>({set:'home',fb:1,so:{nosofa:1},cam:[1.15,540,1100,1.3,560,1110],ac:[['worker',330,[[0,'stand',{face:'happy',look:1,tear:1}]],{name:'عامل النظافة'}],['kid',530,[[0,'celebrate',{face:'happy'}]],{s:.62}],['boss',780,[[0,{...P.stand,aL1:-80,aL2:-92},{face:'happy',look:-1}]],{hold:'cash:L'}]],boom:w(5)})},
+{l:5,s:(w,d)=>({set:'office',cam:[1.7,740,1090,1.95,750,1070],ac:[['boss',760,[[0,'sad',{face:'sad'}]]]]})},
+{l:6,s:(w,d)=>({set:'night',prev:'A',cam:[1.2,560,1120,1.35,560,1130],ac:[['worker',470,[[0,'sad',{face:'sad',look:1,tear:1}]],{hold:'bag'}],['kid',680,[[0,'sad',{face:'sad',look:-1}]],{s:.62}]]})},
+{l:7,s:(w,d)=>({set:'office',prev:'B',cam:[1.2,540,1100,1.35,560,1100],ac:[['boss',750,[[0,'pointL',{face:'angry',look:-1}]]],['guy2',320,[[0,'sad',{face:'sad'}]]]],say:[[w(2),'يا فاشل!',720,820,20,C.red]]})}
+],vote:{a:'تفصله',b:'تعطيه فرصة',A:[['me',330,[[0,'point',{face:'angry',look:1}]]],['boss',740,[[0,'sad',{face:'sad'}]],{hold:'box'}]],B:[['me',400,[[0,'holdOut',{face:'happy',squint:true}]]],['boss',690,[[0,{...P.stand,aL1:-80,aL2:-90},{face:'shock'}]]]]},cover:{s:0,t:.6,title:['أهانني… وما يدري','إني مالك الشركة'],a:'أفصله',b:'فرصة'}};
 
 EPS[11]={date:'الأربعاء 6 يناير',title:'30 مليون… بس ما تكلم أمك',mood:1,lines:[
  '*ثلاثين *مليون… بس ما تكلم *أمك خمس سنين.',
